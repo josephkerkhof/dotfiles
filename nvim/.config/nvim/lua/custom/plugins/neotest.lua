@@ -5,6 +5,7 @@ neotest.setup {
     require 'neotest-golang' {
       dap_go_enabled = true,
     },
+    require 'rustaceanvim.neotest',
   },
 }
 

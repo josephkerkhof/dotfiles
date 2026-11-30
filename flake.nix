@@ -81,6 +81,9 @@
       opencode-v2 = import ./packages/opencode-v2.nix {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
       };
+      phpantom-lsp = import ./packages/phpantom-lsp.nix {
+        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+      };
       mcp-musescore = import ./packages/mcp-musescore.nix {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
         src = inputs.mcp-musescore;
@@ -100,6 +103,7 @@
       neovim = self.packages.aarch64-darwin.neovim;
       openai-usage = self.packages.aarch64-darwin.openai-usage;
       opencode-v2 = self.packages.aarch64-darwin.opencode-v2;
+      phpantom-lsp = self.packages.aarch64-darwin.phpantom-lsp;
       neovim-startup =
         nixpkgs.legacyPackages.aarch64-darwin.runCommand "neovim-startup-check" {
           nativeBuildInputs = [self.packages.aarch64-darwin.neovim];

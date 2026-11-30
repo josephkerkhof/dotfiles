@@ -3,19 +3,12 @@
   lib,
   pkgs,
   ...
-}: let
-  # RustRover expects the rust-src component layout: <root>/library/<crate>.
-  rustSrc = pkgs.runCommand "rust-src" {} ''
-    mkdir -p $out
-    cp -r ${pkgs.rustPlatform.rustLibSrc} $out/library
-  '';
-in {
+}: {
   home = {
     packages = [
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.mov2web
       pkgs.awscli2
       pkgs.bun
-      pkgs.cargo
       pkgs.git-filter-repo
       pkgs.gitleaks
       pkgs.ipmitool
@@ -23,16 +16,8 @@ in {
       (lib.hiPrio pkgs.mariadb.client)
       pkgs.pnpm
       pkgs.rclone
-      pkgs.rustc
-      pkgs.rustfmt
       pkgs.wrangler
     ];
-
-    sessionVariables.RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
-    file.".local/share/rust-src" = {
-      source = rustSrc;
-      recursive = true;
-    };
   };
 
   programs.zsh = {

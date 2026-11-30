@@ -14,6 +14,7 @@
       "custom.plugins.neotest"
       "custom.plugins.opencode"
       "custom.plugins.render-markdown"
+      "custom.plugins.rust"
       "custom.plugins.vim-test"
     ];
     src = lib.fileset.toSource {
@@ -26,24 +27,41 @@
     };
   };
 
-  pintPhar = pkgs.fetchurl {
-    url = "https://github.com/laravel/pint/releases/download/v1.32.2/pint.phar";
-    hash = "sha256-43uEuAL8rHCak0cJDSHRvnJZspUGR4WoG+yWcpiTkQU=";
-  };
-
-  pint = pkgs.writeShellScriptBin "pint" ''
-    exec ${pkgs.php}/bin/php ${pintPhar} "$@"
-  '';
+  phpantom-lsp = import ./phpantom-lsp.nix {inherit pkgs;};
 
   php-debug-adapter = pkgs.writeShellScriptBin "php-debug-adapter" ''
     exec ${pkgs.nodejs}/bin/node ${pkgs.vscode-extensions.xdebug.php-debug}/share/vscode/extensions/xdebug.php-debug/out/phpDebug.js "$@"
   '';
 
+  # codelldb needs Apple's signed debugserver, from Xcode or from the Command Line Tools.
+  codelldb = pkgs.writeShellScriptBin "codelldb" ''
+    developer_dir=$(/usr/bin/xcode-select -p)
+    for server in \
+      "$developer_dir/../SharedFrameworks/LLDB.framework/Versions/A/Resources/debugserver" \
+      "$developer_dir/Library/PrivateFrameworks/LLDB.framework/Versions/A/Resources/debugserver"; do
+      if [ -x "$server" ]; then
+        export LLDB_DEBUGSERVER_PATH="''${LLDB_DEBUGSERVER_PATH:-$server}"
+        break
+      fi
+    done
+    exec ${pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter}/bin/codelldb "$@"
+  '';
+
+  # Neovim's own integrations. These come first on PATH.
+  pinnedTools = with pkgs; [
+    codelldb
+    opencode
+    php-debug-adapter
+    vscode-js-debug
+  ];
+
+  # Fallbacks. The current project's devenv tools come before these on PATH.
   editorTools = with pkgs; [
     curl
     delve
     git
     go
+    golangci-lint-langserver
     gomodifytags
     gopls
     gotests
@@ -52,17 +70,14 @@
     lazygit
     lsof
     lua-language-server
-    opencode
-    php-debug-adapter
-    pkgs."phpantom-lsp"
-    pint
+    phpantom-lsp
     prettier
     pyright
     ripgrep
     ruff
+    rust-analyzer
     stylua
     tree-sitter
-    vscode-js-debug
     vtsls
     vue-language-server
     yaml-language-server
@@ -84,9 +99,12 @@
       luadoc
       markdown
       markdown_inline
+      nix
       php
       phpdoc
       query
+      rust
+      toml
       vim
       vimdoc
       yaml
@@ -96,6 +114,10 @@ in
     autoconfigure = false;
     wrapperArgs = [
       "--prefix"
+      "PATH"
+      ":"
+      (lib.makeBinPath pinnedTools)
+      "--suffix"
       "PATH"
       ":"
       (lib.makeBinPath editorTools)
@@ -134,6 +156,7 @@ in
       neotest-golang
       opencode-nvim
       render-markdown-nvim
+      rustaceanvim
       vim-test
     ];
     luaRcContent = ''

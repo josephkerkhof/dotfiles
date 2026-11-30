@@ -13,7 +13,7 @@
       gopls
       gotools
       lua-language-server
-      pkgs."phpantom-lsp"
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.phpantom-lsp
       prettier
       pyright
       ruff

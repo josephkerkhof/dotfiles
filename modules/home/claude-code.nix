@@ -1,4 +1,5 @@
 {
+  inputs,
   lib,
   pkgs,
   ...
@@ -15,7 +16,7 @@ in {
 
     # Same PHP server as Neovim and OpenCode.
     lspServers.phpantom = {
-      command = lib.getExe pkgs.phpantom-lsp;
+      command = lib.getExe inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.phpantom-lsp;
       args = ["--stdio"];
       extensionToLanguage.".php" = "php";
     };

@@ -117,6 +117,7 @@ require('which-key').setup {
     { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
     { '<leader>d', group = '[D]ebug' },
     { '<leader>n', group = '[N]eotest' },
+    { '<leader>r', group = '[R]ust' },
     { '<leader>T', group = '[T]est' },
     { 'gr', group = 'LSP Actions', mode = { 'n' } },
   },
@@ -406,6 +407,7 @@ local servers = {
       },
     },
   },
+  phpantom_lsp = {},
   pyright = {},
   yamlls = {},
   vtsls = {
@@ -459,18 +461,29 @@ for name, server in pairs(servers) do
   vim.lsp.enable(name)
 end
 
-vim.lsp.config('phpantom', {
-  cmd = { 'phpantom_lsp' },
-  filetypes = { 'php' },
-  root_markers = { 'composer.json', '.git' },
+-- golangci-lint must come from the project, because its config format changes between major versions.
+if vim.fn.executable 'golangci-lint' == 1 then
+  vim.lsp.config('golangci_lint_ls', { capabilities = vim.deepcopy(capabilities) })
+  vim.lsp.enable 'golangci_lint_ls'
+end
+
+-- devenv's nixd knows the options of the nearest devenv.nix.
+vim.lsp.config('devenv', {
+  cmd = function(dispatchers, config) return vim.lsp.rpc.start({ 'devenv', 'lsp' }, dispatchers, { cwd = config.root_dir }) end,
+  filetypes = { 'nix' },
+  root_dir = function(bufnr, on_dir)
+    local root = vim.fs.root(bufnr, 'devenv.nix')
+    if root then on_dir(root) end
+  end,
   capabilities = vim.deepcopy(capabilities),
 })
-vim.lsp.enable 'phpantom'
+vim.lsp.enable 'devenv'
 
 require('conform').setup {
   notify_on_error = false,
   format_on_save = function(bufnr)
-    local disable_filetypes = { c = true, cpp = true }
+    -- Blade is formatted on request only, so a save does not reindent every template.
+    local disable_filetypes = { c = true, cpp = true, blade = true }
     if disable_filetypes[vim.bo[bufnr].filetype] then return nil end
     return {
       timeout_ms = 500,
@@ -482,7 +495,6 @@ require('conform').setup {
     html = { 'prettier' },
     json = { 'prettier' },
     lua = { 'stylua' },
-    php = { 'pint' },
     python = { 'ruff_organize_imports', 'ruff_format' },
     yaml = { 'prettier' },
   },
@@ -531,6 +543,7 @@ require 'custom.plugins.neo-tree'
 require 'custom.plugins.neotest'
 require 'custom.plugins.opencode'
 require 'custom.plugins.render-markdown'
+require 'custom.plugins.rust'
 require 'custom.plugins.vim-test'
 
 -- vim: ts=2 sts=2 sw=2 et

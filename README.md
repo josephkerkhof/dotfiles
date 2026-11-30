@@ -199,6 +199,9 @@ activations.
   and debug adapters.
 - Build only Neovim with `nix build path:.#neovim` for a focused package check.
 
+The packaged language servers, formatters, and toolchains are fallbacks. When
+Neovim starts in a devenv shell, the project's own versions come first on `PATH`.
+
 Neovim does not use Lazy, Mason, or runtime Treesitter downloads. Its runtime
 dependencies are part of the Nix package.
 

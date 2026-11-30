@@ -36,6 +36,7 @@
       "ngrok"
       "obs"
       "soundsource"
+      "tableplus"
       "vlc"
     ];
 
