@@ -480,15 +480,6 @@ vim.lsp.enable 'devenv'
 
 require('conform').setup {
   notify_on_error = false,
-  format_on_save = function(bufnr)
-    -- Blade is formatted on request only, so a save does not reindent every template.
-    local disable_filetypes = { c = true, cpp = true, blade = true }
-    if disable_filetypes[vim.bo[bufnr].filetype] then return nil end
-    return {
-      timeout_ms = 500,
-      lsp_format = 'fallback',
-    }
-  end,
   formatters_by_ft = {
     go = { 'goimports' },
     html = { 'prettier' },
