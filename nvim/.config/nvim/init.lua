@@ -110,7 +110,6 @@ require('which-key').setup {
   delay = 0,
   icons = { mappings = vim.g.have_nerd_font },
   spec = {
-    { '<leader>a', group = '[A]gent', mode = { 'n', 'v' } },
     { '<leader>c', group = '[C]opy' },
     { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
     { '<leader>t', group = '[T]oggle' },
@@ -541,7 +540,6 @@ require 'custom.plugins.dap'
 require 'custom.plugins.gitsigns'
 require 'custom.plugins.neo-tree'
 require 'custom.plugins.neotest'
-require 'custom.plugins.opencode'
 require 'custom.plugins.render-markdown'
 require 'custom.plugins.rust'
 require 'custom.plugins.vim-test'

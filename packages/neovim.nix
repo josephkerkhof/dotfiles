@@ -12,7 +12,6 @@
       "custom.plugins.gitsigns"
       "custom.plugins.neo-tree"
       "custom.plugins.neotest"
-      "custom.plugins.opencode"
       "custom.plugins.render-markdown"
       "custom.plugins.rust"
       "custom.plugins.vim-test"
@@ -50,7 +49,6 @@
   # Neovim's own integrations. These come first on PATH.
   pinnedTools = with pkgs; [
     codelldb
-    opencode
     php-debug-adapter
     vscode-js-debug
   ];
@@ -154,7 +152,6 @@ in
       neotest
       FixCursorHold-nvim
       neotest-golang
-      opencode-nvim
       render-markdown-nvim
       rustaceanvim
       vim-test
