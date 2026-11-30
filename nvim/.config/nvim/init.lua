@@ -406,7 +406,14 @@ local servers = {
       },
     },
   },
-  phpantom_lsp = {},
+  phpantom_lsp = {
+    -- TODO: Remove when Neovim ships the neovim/neovim#40623 backport (0.12.7 or later).
+    -- Neovim 0.12.6 skips open buffers on a diagnostic refresh, so PHPStan results stay stale.
+    on_init = function(client)
+      local provider = client.server_capabilities.diagnosticProvider
+      if type(provider) == 'table' then provider.workspaceDiagnostics = false end
+    end,
+  },
   pyright = {},
   yamlls = {},
   vtsls = {
