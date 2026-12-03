@@ -42,7 +42,7 @@ in {
     "Workspace.tabBarEdge" = "top";
     "Workspace.tabIconTintMode" = "off";
     "rex.agents.names-sessions" = false;
-    "rex.client.remoteControl" = false;
+    "rex.client.remoteControl" = true;
     "rex.server.run-mode" = "bundled";
     "rex.server.automatic-restart-enabled" = true;
     "rex.server.block-plugin-reload-enabled" = false;
