@@ -41,7 +41,7 @@ in {
     "Workspace.tabStyle" = "vertical";
     "Workspace.tabBarEdge" = "top";
     "Workspace.tabIconTintMode" = "off";
-    "rex.agents.names-sessions" = false;
+    "rex.agents.names-sessions" = true;
     "rex.client.remoteControl" = true;
     "rex.server.run-mode" = "bundled";
     "rex.server.automatic-restart-enabled" = true;
