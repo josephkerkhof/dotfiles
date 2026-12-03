@@ -67,7 +67,6 @@ remain host-local and mutable.
 
 ## Active Paths
 
-- Ghostty is installed through Homebrew and configured through Home Manager.
 - Rex.app updates itself with Sparkle. Home Manager installs it from the DMG
   pinned in `modules/home/rex.nix` only when `/Applications/Rex.app` is missing,
   so the pin needs no bump for updates.

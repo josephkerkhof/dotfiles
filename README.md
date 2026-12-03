@@ -23,7 +23,6 @@ configuration from the current hostname.
 | Shared Homebrew casks    | nix-darwin/Homebrew | `modules/darwin/homebrew.nix` |
 | Command-line tools       | Home Manager        | `modules/home/packages.nix`   |
 | Shell, Git, GPG, and SSH | Home Manager        | `modules/home/*.nix`          |
-| Ghostty                  | Home Manager/Brew   | `modules/home/ghostty.nix`    |
 | OBS screencast scenes    | Home Manager/Brew   | `modules/home/obs.nix`        |
 | SoundSource headphone EQ | Home Manager/Brew   | `modules/home/soundsource.nix`, `soundsource/` |
 | Shared agent rules/skills | Home Manager       | `modules/home/agents.nix`, `agents/` |

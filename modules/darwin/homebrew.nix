@@ -30,7 +30,6 @@
       "bruno"
       "caffeine"
       "font-hack-nerd-font"
-      "ghostty"
       "intellij-idea"
       "netnewswire"
       "ngrok"

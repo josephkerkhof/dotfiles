@@ -1,7 +1,7 @@
 -- islands-dark.lua
 -- A self-contained Neovim colorscheme matching JetBrains' Islands / New UI Dark.
 -- Colors taken directly from the JetBrains New UI Dark editor + terminal palette,
--- so it lines up 1:1 with the matching Ghostty terminal config.
+-- so it lines up 1:1 with the matching Rex terminal theme.
 --
 -- Install:  place this file at ~/.config/nvim/colors/islands-dark.lua
 -- Use:      :colorscheme islands-dark   (or vim.cmd.colorscheme("islands-dark"))
@@ -293,7 +293,7 @@ hl('WhichKey', { fg = c.func })
 hl('WhichKeyGroup', { fg = c.member })
 hl('WhichKeyDesc', { fg = c.fg })
 
--- ── Terminal colors (matches the Ghostty palette) ────────────────────────
+-- ── Terminal colors (matches the Rex palette) ────────────────────────────
 vim.g.terminal_color_0 = '#000000'
 vim.g.terminal_color_1 = '#F0524F'
 vim.g.terminal_color_2 = '#5C962C'

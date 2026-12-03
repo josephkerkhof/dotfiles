@@ -255,7 +255,7 @@
         name = "Backdrop";
         uuid = uuids.backdrop;
         id = "color_source_v3";
-        # ABGR for #1E1F22, the Ghostty islands-dark background.
+        # ABGR for #1E1F22, the Rex islands-dark background.
         settings = {
           color = 4280426270;
           inherit (canvas) width height;

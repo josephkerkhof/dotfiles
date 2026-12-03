@@ -7,7 +7,6 @@
     ./agents.nix
     ./claude-code.nix
     ./config-files.nix
-    ./ghostty.nix
     ./git.nix
     ./homestar-console.nix
     ./neovim.nix
