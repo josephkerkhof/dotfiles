@@ -4,7 +4,6 @@
   ...
 }: let
   islandsDark = builtins.head (lib.importJSON ../../rex/themes.json);
-  write = "$DRY_RUN_CMD /usr/bin/defaults write com.superlogical.rex";
   rexDmg = pkgs.fetchurl {
     url = "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.0-2275.dmg";
     hash = "sha256-w0t06YzNvrMYlFU08jy0kzDZpFo+xNfl1x9dsSR5q2I=";
@@ -28,11 +27,33 @@ in {
     fi
   '';
 
-  # Rex.app keeps its font and theme in user defaults, not in init.lua.
-  home.activation.rexAppearance = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    ${write} Workspace.terminalFontName -string "Berkeley Mono"
-    ${write} Workspace.terminalFontPointSize -float 16
-    ${write} Workspace.customThemes -data "$(/usr/bin/xxd -p ${../../rex/themes.json} | /usr/bin/tr -d '\n')"
-    ${write} Workspace.darkThemeID -string ${islandsDark.id}
+  # Rex.app keeps its settings in user defaults, not in init.lua.
+  targets.darwin.defaults."com.superlogical.rex" = {
+    "Workspace.terminalFontName" = "Berkeley Mono";
+    "Workspace.terminalFontPointSize" = 16.0;
+    "Workspace.darkThemeID" = islandsDark.id;
+    "Workspace.lightThemeID" = "merino-light";
+    "Workspace.interfaceStyle" = "blendTheme";
+    "Workspace.paneDensity" = "compact";
+    "Workspace.inactivePaneFadeMode" = "both";
+    "Workspace.activityGrouping" = "priority";
+    "Workspace.sidebarPosition" = "left";
+    "Workspace.tabStyle" = "vertical";
+    "Workspace.tabBarEdge" = "top";
+    "Workspace.tabIconTintMode" = "off";
+    "rex.agents.names-sessions" = false;
+    "rex.client.remoteControl" = false;
+    "rex.server.run-mode" = "bundled";
+    "rex.server.automatic-restart-enabled" = true;
+    "rex.server.block-plugin-reload-enabled" = false;
+    "rex.server.web-client-origin-patterns" = ["https://rex.superlogical.com"];
+    SUEnableAutomaticChecks = true;
+    SUAutomaticallyUpdate = true;
+    SUScheduledCheckInterval = 86400.0;
+  };
+
+  # The plist generator has no data type, so the themes go in as raw bytes.
+  home.activation.rexThemes = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    $DRY_RUN_CMD /usr/bin/defaults write com.superlogical.rex Workspace.customThemes -data "$(/usr/bin/xxd -p ${../../rex/themes.json} | /usr/bin/tr -d '\n')"
   '';
 }

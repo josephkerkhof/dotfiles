@@ -71,8 +71,9 @@ remain host-local and mutable.
 - Rex.app updates itself with Sparkle. Home Manager installs it from the DMG
   pinned in `modules/home/rex.nix` only when `/Applications/Rex.app` is missing,
   so the pin needs no bump for updates.
-  Home Manager links `rex/init.lua` read-only and writes its font and theme
-  (`rex/themes.json`) to the `com.superlogical.rex` user defaults on activation.
+  Home Manager links `rex/init.lua` read-only. On activation, it writes the Rex
+  settings in `modules/home/rex.nix` and the themes in `rex/themes.json` to the
+  `com.superlogical.rex` user defaults.
 - OBS is installed through Homebrew. Home Manager copies the generated
   `Screencast` scene collection and profile into the OBS config directory on
   every activation, so edits to that collection do not persist. Per-host
