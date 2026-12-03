@@ -61,6 +61,7 @@
           ./modules/darwin/homebrew.nix
           ./modules/darwin/defaults.nix
           ./modules/darwin/rosetta.nix
+          ./modules/darwin/tailscale.nix
           hostModule
         ];
       };
