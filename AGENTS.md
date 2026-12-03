@@ -68,7 +68,9 @@ remain host-local and mutable.
 ## Active Paths
 
 - Ghostty is installed through Homebrew and configured through Home Manager.
-- Rex is a private beta, installed by hand on both Macs, and updates itself.
+- Rex.app updates itself with Sparkle. Home Manager installs it from the DMG
+  pinned in `modules/home/rex.nix` only when `/Applications/Rex.app` is missing,
+  so the pin needs no bump for updates.
   Home Manager links `rex/init.lua` read-only and writes its font and theme
   (`rex/themes.json`) to the `com.superlogical.rex` user defaults on activation.
 - OBS is installed through Homebrew. Home Manager copies the generated
