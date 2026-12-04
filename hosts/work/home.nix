@@ -27,12 +27,6 @@
       ae = "cd ~/code/ae";
       sail = "sh $([ -f sail ] && echo sail || echo vendor/bin/sail)";
     };
-
-    # Laravel Herd (work only) maintains ~/.zshrc with its PATH and per-PHP-version
-    # ini vars. ZDOTDIR bypasses that file, so source it here.
-    initContent = ''
-      [ -f "$HOME/.zshrc" ] && source "$HOME/.zshrc"
-    '';
   };
 
   workstation.obs = {

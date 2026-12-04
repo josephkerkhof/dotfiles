@@ -1,7 +1,7 @@
 {inputs, ...}: {
   imports = [inputs.private-assets.darwinModules.homestar];
 
-  # Resolve every *.test name to loopback through DNS, as Herd's dnsmasq did.
+  # Resolve every *.test name to loopback through DNS.
   # /etc/hosts is a symlink into /nix/store here, and Chrome's sandbox cannot
   # read it, so local sites must come from DNS.
   services.dnsmasq = {
