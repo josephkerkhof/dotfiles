@@ -12,8 +12,13 @@ in {
       enable = true;
       context = ../../agents/AGENTS.md;
       enableMcpIntegration = true;
-      # Merge the declared MCP servers into the mutable config.toml.
+      # Merge the declared settings and MCP servers into config.toml.
       mutableSettings = true;
+      settings = {
+        approval_policy = "on-request";
+        approvals_reviewer = "auto_review";
+        sandbox_mode = "workspace-write";
+      };
 
       # Same hook that `rex skill setup --agent codex` writes.
       hooks.SessionStart = [
