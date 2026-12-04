@@ -193,6 +193,10 @@ activations.
 
 ### Change Neovim
 
+Nix compiles Neovim from a pinned GitHub release. To update Neovim, set the
+release version and source hash in `packages/neovim.nix`, then run the build
+below. Nixpkgs supplies the build recipe and dependencies.
+
 - Edit `nvim/.config/nvim/` for editor behavior.
 - Edit `packages/neovim.nix` for plugins, parsers, language servers, formatters,
   and debug adapters.

@@ -1,6 +1,16 @@
 {pkgs}: let
   inherit (pkgs) lib vimPlugins;
 
+  neovim = pkgs.neovim-unwrapped.overrideAttrs (finalAttrs: _: {
+    version = "0.12.7";
+    src = pkgs.fetchFromGitHub {
+      owner = "neovim";
+      repo = "neovim";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-KdOBWinLiOjmcWnHe6/3/1Uvz6OEX1c6DmoVNJ5NWDg=";
+    };
+  });
+
   configPlugin = pkgs.vimUtils.buildVimPlugin {
     pname = "joseph-neovim-config";
     version = "1";
@@ -106,7 +116,7 @@
       yaml
     ]);
 in
-  pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
+  pkgs.wrapNeovimUnstable neovim {
     autoconfigure = false;
     wrapperArgs = [
       "--prefix"
