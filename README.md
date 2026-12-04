@@ -211,8 +211,9 @@ dependencies are part of the Nix package.
 ### Change agent instructions and skills
 
 - Edit `agents/AGENTS.md` for the global instructions of Claude Code, Codex, and OpenCode.
-- Add or edit a skill folder in `agents/skills/`. Home Manager links each one
-  into `~/.claude/skills` and `~/.agents/skills`.
+- Add or edit a skill folder in `agents/skills/`. Home Manager links the shared
+  skills to `~/.claude/skills` and links `~/.agents/skills` to the read-only
+  skill directory in the Nix store.
 
 ### Change OpenCode
 

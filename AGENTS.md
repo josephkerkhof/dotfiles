@@ -84,9 +84,10 @@ remain host-local and mutable.
   is off for every output device except the Topping DX3 Pro+.
 - `agents/AGENTS.md` is the global instruction file for every agent: Claude
   Code (`~/.claude/CLAUDE.md`), Codex (`~/.codex/AGENTS.md`), and OpenCode
-  (`~/.config/opencode/AGENTS.md`). Home Manager links each skill in
-  `agents/skills/` into `~/.claude/skills` and `~/.agents/skills`, which Codex
-  and OpenCode read. `~/.config/agents` links the whole `agents/` folder.
+  (`~/.config/opencode/AGENTS.md`). Home Manager links the shared skills to
+  `~/.claude/skills`. The `~/.agents/skills` directory links to the read-only
+  Nix store so Codex and OpenCode can read the regular skill files inside it.
+  `~/.config/agents` links the whole `agents/` folder.
   Put vendor-specific settings and hooks in that vendor's module.
 - Claude Code is installed and configured through Home Manager. Its
   `settings.json`, `CLAUDE.md`, hooks, and managed skills are read-only links;
