@@ -82,9 +82,7 @@
       opencode-v2 = import ./packages/opencode-v2.nix {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
       };
-      phpantom-lsp = import ./packages/phpantom-lsp.nix {
-        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-      };
+      phpantom-lsp = nixpkgs.legacyPackages.aarch64-darwin.phpantom-lsp;
       mcp-musescore = import ./packages/mcp-musescore.nix {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
         src = inputs.mcp-musescore;

@@ -26,8 +26,6 @@
     };
   };
 
-  phpantom-lsp = import ./phpantom-lsp.nix {inherit pkgs;};
-
   php-debug-adapter = pkgs.writeShellScriptBin "php-debug-adapter" ''
     exec ${pkgs.nodejs}/bin/node ${pkgs.vscode-extensions.xdebug.php-debug}/share/vscode/extensions/xdebug.php-debug/out/phpDebug.js "$@"
   '';
