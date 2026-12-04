@@ -14,7 +14,7 @@
   homebrew = {
     casks = [
       "balenaetcher"
-      "claude"
+      "chatgpt"
       "discord"
       "logos"
       "musescore"

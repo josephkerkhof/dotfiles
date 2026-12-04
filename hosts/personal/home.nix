@@ -34,7 +34,6 @@ in {
       enable = true;
       servers.musescore.command = lib.getExe mcp-musescore;
     };
-    claude-code.enableMcpIntegration = true;
     opencode.enableMcpIntegration = true;
   };
 

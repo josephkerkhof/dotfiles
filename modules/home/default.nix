@@ -5,7 +5,6 @@
 }: {
   imports = [
     ./agents.nix
-    ./claude-code.nix
     ./config-files.nix
     ./git.nix
     ./homestar-console.nix
