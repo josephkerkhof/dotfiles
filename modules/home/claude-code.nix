@@ -33,6 +33,10 @@ in {
       # Needs Claude Code v2.1.323 or later.
       env.CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = "1";
 
+      # The nixpkgs wrapper sets "system", which has no roots on macOS. A devenv
+      # mkcert NODE_EXTRA_CA_CERTS then leaves Claude with only that CA.
+      env.CLAUDE_CODE_CERT_STORE = "bundled,system";
+
       # These skills are installed only on the work Mac and stay disabled.
       skillOverrides = lib.genAttrs [
         "deep-agents-core"
