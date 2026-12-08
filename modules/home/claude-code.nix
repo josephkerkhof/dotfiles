@@ -30,6 +30,11 @@ in {
     settings = {
       permissions.defaultMode = "auto";
 
+      attribution = {
+        commit = "";
+        pr = "";
+      };
+
       # Needs Claude Code v2.1.323 or later.
       env.CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = "1";
 
