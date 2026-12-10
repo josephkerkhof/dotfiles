@@ -76,6 +76,7 @@
     lazygit
     lsof
     lua-language-server
+    nixfmt
     phpantom-lsp
     prettier
     pyright

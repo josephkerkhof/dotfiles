@@ -480,6 +480,7 @@ vim.lsp.enable 'devenv'
 
 require('conform').setup {
   notify_on_error = false,
+  format_on_save = { lsp_format = 'fallback' },
   formatters_by_ft = {
     go = { 'goimports' },
     html = { 'prettier' },
