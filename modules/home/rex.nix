@@ -30,7 +30,7 @@ in {
   # Rex.app keeps its settings in user defaults, not in init.lua.
   targets.darwin.defaults."com.superlogical.rex" = {
     "Workspace.terminalFontName" = "Berkeley Mono";
-    "Workspace.terminalFontPointSize" = 16.0;
+    "Workspace.terminalFontPointSize" = 13.0;
     "Workspace.darkThemeID" = islandsDark.id;
     "Workspace.lightThemeID" = "merino-light";
     "Workspace.interfaceStyle" = "blendTheme";
