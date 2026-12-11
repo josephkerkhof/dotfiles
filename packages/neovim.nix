@@ -83,6 +83,7 @@
     ripgrep
     ruff
     rust-analyzer
+    sql-formatter
     stylua
     tree-sitter
     vtsls

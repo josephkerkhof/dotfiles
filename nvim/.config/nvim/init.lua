@@ -488,6 +488,7 @@ require('conform').setup {
     json = { 'prettier' },
     lua = { 'stylua' },
     python = { 'ruff_organize_imports', 'ruff_format' },
+    sql = { 'sql_formatter' },
     yaml = { 'prettier' },
   },
 }
