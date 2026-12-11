@@ -1,8 +1,11 @@
 {
   inputs,
+  lib,
   pkgs,
   ...
-}: {
+}: let
+  steDir = "${inputs.private-assets.packages.${pkgs.stdenv.hostPlatform.system}.asd-ste100}/share/asd-ste100";
+in {
   programs.opencode = {
     enable = true;
     package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.opencode-v2;
@@ -25,6 +28,24 @@
     context = ../../agents/AGENTS.md;
 
     settings = {
+      # Read access to the ASD-STE100 link and its Nix store target.
+      permissions =
+        lib.concatMap (resource: [
+          {
+            action = "external_directory";
+            inherit resource;
+            effect = "allow";
+          }
+          {
+            action = "read";
+            inherit resource;
+            effect = "allow";
+          }
+        ]) [
+          "~/.local/share/asd-ste100/*"
+          "${steDir}/*"
+        ];
+
       lsp = {
         bash.command = [
           "bash-language-server"

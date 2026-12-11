@@ -8,6 +8,7 @@
     type = "command";
     command = "$HOME/.claude/hooks/${name}";
   };
+  steDir = "${inputs.private-assets.packages.${pkgs.stdenv.hostPlatform.system}.asd-ste100}/share/asd-ste100";
 in {
   programs.claude-code = {
     enable = true;
@@ -28,7 +29,14 @@ in {
     };
 
     settings = {
-      permissions.defaultMode = "auto";
+      permissions = {
+        defaultMode = "auto";
+        # An allow rule must match the link and its Nix store target.
+        allow = [
+          "Read(~/.local/share/asd-ste100/**)"
+          "Read(/${steDir}/**)"
+        ];
+      };
 
       attribution = {
         commit = "";

@@ -17,6 +17,7 @@ in {
       settings = {
         approval_policy = "on-request";
         approvals_reviewer = "auto_review";
+        # This mode reads the full file system, so ~/.local/share/asd-ste100 needs no rule.
         sandbox_mode = "workspace-write";
       };
 

@@ -27,6 +27,7 @@
 | Work-private Git include and SSH hosts       | Private assets      | `homeModules.work` in `nix-private-assets`                  |
 | User CLI packages                            | Home Manager        | `modules/home/packages.nix`                                 |
 | Shared agent instructions and skills         | Home Manager        | `modules/home/agents.nix`, `agents/`                        |
+| ASD-STE100 standard for agents               | Private assets      | `packages.asd-ste100` in `nix-private-assets`               |
 | Claude Code settings and hooks               | Home Manager        | `modules/home/claude-code.nix`, `claude/`                   |
 | Codex package and hooks (personal)           | Home Manager        | `hosts/personal/home.nix`                                   |
 | Shell, Git, GPG, SSH, and managed files      | Home Manager        | `modules/home/*.nix`                                        |
@@ -89,6 +90,12 @@ remain host-local and mutable.
   Nix store so Codex and OpenCode can read the regular skill files inside it.
   `~/.config/agents` links the whole `agents/` folder.
   Put vendor-specific settings and hooks in that vendor's module.
+- The `technical-english` skill reads ASD-STE100 Issue 9 (PDF and text copy)
+  from `~/.local/share/asd-ste100`. Home Manager links it from the private
+  `asd-ste100` package. ASD does not permit distribution, so never copy text
+  from the standard into this repository. Claude Code and OpenCode have read
+  rules for the link and its Nix store target. Codex needs no rule because
+  `workspace-write` reads the full file system.
 - Claude Code is installed and configured through Home Manager. Its
   `settings.json`, `CLAUDE.md`, hooks, and managed skills are read-only links;
   never edit them in `~/.claude`. Keep work-private settings out of this repo.

@@ -214,6 +214,9 @@ dependencies are part of the Nix package.
 - Add or edit a skill folder in `agents/skills/`. Home Manager links the shared
   skills to `~/.claude/skills` and links `~/.agents/skills` to the read-only
   skill directory in the Nix store.
+- The `technical-english` skill reads the ASD-STE100 standard from
+  `~/.local/share/asd-ste100`. The private assets flake supplies it. Never copy
+  text from the standard into this public repository.
 
 ### Change OpenCode
 

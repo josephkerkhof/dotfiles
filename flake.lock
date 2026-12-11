@@ -363,11 +363,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796844794,
-        "narHash": "sha256-+N1zzC4dIsyjFz/ckI92tXtbxD+D1sP3cJJVFHcTOkQ=",
+        "lastModified": 1797012303,
+        "narHash": "sha256-5VdgtNSUmcI7HEr4mHkssHa50pgsf/GDjJxNk7XzIz0=",
         "ref": "refs/heads/main",
-        "rev": "17cfa33080c596bcb83b94ba1edd8476384ed078",
-        "revCount": 29,
+        "rev": "457a82131189ba480e721414830b2d9a254ee08f",
+        "revCount": 30,
         "type": "git",
         "url": "ssh://git@github.com/josephkerkhof/nix-private-assets.git"
       },
