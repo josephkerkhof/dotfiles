@@ -22,7 +22,6 @@
       "custom.plugins.gitsigns"
       "custom.plugins.neo-tree"
       "custom.plugins.neotest"
-      "custom.plugins.render-markdown"
       "custom.plugins.rust"
       "custom.plugins.vim-test"
     ];
@@ -162,7 +161,6 @@ in
       neotest
       FixCursorHold-nvim
       neotest-golang
-      render-markdown-nvim
       rustaceanvim
       vim-test
     ];

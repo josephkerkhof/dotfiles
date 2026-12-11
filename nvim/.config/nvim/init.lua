@@ -94,9 +94,13 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-  desc = 'Disable soft wrap for markdown -- pipe tables shear when a row wraps',
+  desc = 'Markdown: hard wrap at 80 to match prettier; no soft wrap, pipe tables shear',
   pattern = 'markdown',
-  callback = function() vim.opt_local.wrap = false end,
+  callback = function()
+    vim.opt_local.wrap = false
+    vim.opt_local.textwidth = 80
+    vim.opt_local.colorcolumn = '+1'
+  end,
 })
 
 vim.filetype.add {
@@ -487,9 +491,13 @@ require('conform').setup {
     html = { 'prettier' },
     json = { 'prettier' },
     lua = { 'stylua' },
+    markdown = { 'prettier_markdown' },
     python = { 'ruff_organize_imports', 'ruff_format' },
     sql = { 'sql_formatter' },
     yaml = { 'prettier' },
+  },
+  formatters = {
+    prettier_markdown = { inherit = 'prettier', prepend_args = { '--prose-wrap', 'always', '--print-width', '80' } },
   },
 }
 
@@ -534,7 +542,6 @@ require 'custom.plugins.dap'
 require 'custom.plugins.gitsigns'
 require 'custom.plugins.neo-tree'
 require 'custom.plugins.neotest'
-require 'custom.plugins.render-markdown'
 require 'custom.plugins.rust'
 require 'custom.plugins.vim-test'
 
