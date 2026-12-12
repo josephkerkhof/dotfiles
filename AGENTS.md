@@ -103,7 +103,8 @@ remain host-local and mutable.
   startup. Never link that file read-only. Pi loads the shared skills from
   `~/.config/agents/skills`. Activation merges `programs.mcp` servers into the
   mutable `~/.pi/agent/mcp.json`; servers with credentials or work-private
-  names stay host-local there.
+  names stay host-local there. `modules/home/agents.nix` enables
+  `programs.mcp` on both hosts with the keyless Exa server for web search.
 - MuseScore is a personal Homebrew cask. `packages/mcp-musescore.nix` wraps the
   upstream `ghchen99/mcp-musescore` server, pinned by the `mcp-musescore`
   flake input. At first start, uv installs the versions in upstream `uv.lock`

@@ -306,10 +306,12 @@ Pi loads the shared skills in `agents/skills/` through
 `~/.config/agents/skills`. Use `/skill:<name>` to load a skill explicitly.
 The `codemode` tool is always on.
 
-Pi reads MCP servers from `~/.pi/agent/mcp.json`. When a host enables
-`programs.mcp`, activation merges its servers into that file and keeps the
-other servers, because `/mcp` and `pi mcp add` write to it. Add servers with
-credentials or work-private names with `pi mcp add`, not in this repository.
+Pi reads MCP servers from `~/.pi/agent/mcp.json`. Activation merges the
+`programs.mcp` servers into that file and keeps the other servers, because
+`/mcp` and `pi mcp add` write to it. Both Macs get the keyless Exa server
+(`modules/home/agents.nix`) for web search and page fetches; it sends queries
+to Exa without an account. Add servers with credentials or work-private names
+with `pi mcp add`, not in this repository.
 
 `pi-claude-subscription` sends Claude requests through the Claude Code login.
 Log in to Claude Code before you use it.

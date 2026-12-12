@@ -6,12 +6,7 @@
 }: let
   mcp-musescore = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.mcp-musescore;
 in {
-  programs = {
-    mcp = {
-      enable = true;
-      servers.musescore.command = lib.getExe mcp-musescore;
-    };
-  };
+  programs.mcp.servers.musescore.command = lib.getExe mcp-musescore;
 
   # Copy, not link: ~/Documents syncs to iCloud, and MuseScore runs the plugin from there.
   home.activation.museScoreMcpPlugin = lib.hm.dag.entryAfter ["writeBoundary"] ''
