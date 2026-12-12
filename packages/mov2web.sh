@@ -20,7 +20,6 @@ EOF
     exit "${1:-0}"
 }
 
-# Defaults
 output=""
 crf=23
 fps=""
@@ -57,13 +56,11 @@ if [[ -z "$output" ]]; then
     output="${input%.*}.mp4"
 fi
 
-# Build video filter chain
 vf="scale=trunc(iw/2)*2:trunc(ih/2)*2"
 if [[ -n "$max_width" ]]; then
     vf="scale='min(${max_width},iw)':-2"
 fi
 
-# Build ffmpeg args
 args=(
     -i "$input"
     -c:v libx264

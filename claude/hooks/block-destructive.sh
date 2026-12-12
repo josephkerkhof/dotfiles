@@ -28,33 +28,27 @@ if m 'git[[:space:]]+push.*(--delete([[:space:]]|$)|[[:space:]]:[A-Za-z._/-])'; 
   deny "Deleting a remote branch/ref via push is disabled."
 fi
 
-# git reset --hard
 if m 'git[[:space:]]+reset([[:space:]]|$).*--hard'; then
   deny "'git reset --hard' discards your working tree. Use 'git restore' / 'git stash' / 'git revert'."
 fi
 
-# git clean -f (deletes untracked files)
 if m 'git[[:space:]]+clean([[:space:]]|$).*(-[A-Za-z]*f|--force)'; then
   deny "'git clean -f' deletes untracked files."
 fi
 
-# git branch -D (force-delete, vs safe -d)
 if m 'git[[:space:]]+branch[[:space:]]+(-[A-Za-z]*D([[:space:]]|$)|.*[[:space:]]-[A-Za-z]*D([[:space:]]|$)|--delete.*--force|--force.*--delete)'; then
   deny "'git branch -D' force-deletes a branch. Use 'git branch -d' (merged branches only)."
 fi
 
-# git rebase (history rewrite) — but allow the recovery subcommands
 if m 'git[[:space:]]+rebase([[:space:]]|$)' && \
    ! m 'git[[:space:]]+rebase.*(--abort|--continue|--skip|--quit|--edit-todo|--show-current-patch)'; then
   deny "'git rebase' rewrites history."
 fi
 
-# filter-branch / filter-repo (history rewrite)
 if m 'git[[:space:]]+filter-(branch|repo)([[:space:]]|$)'; then
   deny "filter-branch / filter-repo rewrite history."
 fi
 
-# reflog expire / gc --prune (destroy recovery data)
 if m 'git[[:space:]]+reflog[[:space:]]+expire'; then
   deny "'git reflog expire' destroys recovery history."
 fi

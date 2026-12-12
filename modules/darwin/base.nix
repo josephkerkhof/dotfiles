@@ -35,8 +35,6 @@
     printf '%s' ${lib.escapeShellArg config.networking.hostName} > "$out/workstation-hostname"
   '';
 
-  # Bound rollback history after a successful activation. Store garbage
-  # collection remains a separate maintenance operation.
   system.activationScripts.postActivation.text = lib.mkAfter ''
     generations_to_delete="$(
       for generation_link in /nix/var/nix/profiles/system-*-link; do

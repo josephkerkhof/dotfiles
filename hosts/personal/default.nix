@@ -77,7 +77,4 @@
   '';
 
   home-manager.users.${username}.imports = [./home.nix];
-
-  # Host-specific packages and preferences belong here as they are discovered.
-  environment.systemPackages = [];
 }

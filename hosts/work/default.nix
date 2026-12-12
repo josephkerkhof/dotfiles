@@ -40,6 +40,4 @@
     ./home.nix
     inputs.private-assets.homeModules.work
   ];
-
-  environment.systemPackages = [];
 }
