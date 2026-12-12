@@ -98,9 +98,12 @@ remain host-local and mutable.
   never edit them in `~/.claude`. Keep work-private settings out of this repo.
 - Pi comes from the upstream `pi` flake input, which follows the `stable`
   branch. Pi writes its own state to `~/.pi/agent/settings.json`, so
-  `modules/home/pi.nix` adds the declared Pi packages to that file on
+  `modules/home/pi.nix` merges the declared settings into that file on
   activation and keeps all other content. Pi installs a missing package at
-  startup. Never link that file read-only.
+  startup. Never link that file read-only. Pi loads the shared skills from
+  `~/.config/agents/skills`. Activation merges `programs.mcp` servers into the
+  mutable `~/.pi/agent/mcp.json`; servers with credentials or work-private
+  names stay host-local there.
 - MuseScore is a personal Homebrew cask. `packages/mcp-musescore.nix` wraps the
   upstream `ghchen99/mcp-musescore` server, pinned by the `mcp-musescore`
   flake input. At first start, uv installs the versions in upstream `uv.lock`

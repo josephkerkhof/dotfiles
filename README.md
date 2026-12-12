@@ -292,12 +292,24 @@ Both hosts get the skills, but only the personal Mac has the server.
 The `pi` flake input follows the upstream `stable` branch. Use
 `nix flake update pi` to get a new Pi release.
 
-Add Pi packages to `piPackages` in `modules/home/pi.nix`, not with
-`pi install`. Activation adds them to `~/.pi/agent/settings.json` and keeps
-the other content of that file, because Pi writes its own state there. Pi
-installs a missing package when it starts. Use `pi update --extensions` to
-update the packages. Activation does not remove a package. To remove one,
-remove it from `piPackages` and run `pi remove <source>`.
+`modules/home/pi.nix` uses the Home Manager `programs.pi-coding-agent` module
+with `mutableSettings`. Activation merges the declared settings into
+`~/.pi/agent/settings.json` and keeps the other content of that file, because
+Pi writes its own state there.
+
+Add Pi packages to `settings.packages`, not with `pi install`. Pi installs a
+missing package when it starts. Use `pi update --extensions` to update the
+packages. Activation does not remove a package. To remove one, remove it from
+`settings.packages` and run `pi remove <source>`.
+
+Pi loads the shared skills in `agents/skills/` through
+`~/.config/agents/skills`. Use `/skill:<name>` to load a skill explicitly.
+The `codemode` tool is always on.
+
+Pi reads MCP servers from `~/.pi/agent/mcp.json`. When a host enables
+`programs.mcp`, activation merges its servers into that file and keeps the
+other servers, because `/mcp` and `pi mcp add` write to it. Add servers with
+credentials or work-private names with `pi mcp add`, not in this repository.
 
 `pi-claude-subscription` sends Claude requests through the Claude Code login.
 Log in to Claude Code before you use it.

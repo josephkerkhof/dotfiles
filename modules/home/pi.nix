@@ -1,25 +1,37 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
   ...
 }: let
-  piPackages = ["npm:pi-claude-subscription"];
+  cfg = config.programs.pi-coding-agent;
 in {
-  home = {
-    packages = [inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.pi];
+  programs.pi-coding-agent = {
+    enable = true;
+    package = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.pi;
 
-    # Pi writes its own state to settings.json, so add the packages and keep the rest.
+    # Pi writes its own state to settings.json, so merge the declared settings and keep the rest.
     # Pi installs a missing package when it starts.
-    activation.piPackages = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      piSettings="$HOME/.pi/agent/settings.json"
-      piMerged=$({ [[ -s $piSettings ]] && cat "$piSettings" || echo '{}'; } |
-        ${lib.getExe pkgs.jq} --argjson declared ${lib.escapeShellArg (builtins.toJSON piPackages)} \
-          '.packages = ((.packages // []) as $p | $p + ($declared - $p))')
-      if [[ ! -v DRY_RUN ]]; then
-        mkdir -p "$(dirname "$piSettings")"
-        printf '%s\n' "$piMerged" > "$piSettings"
-      fi
-    '';
+    mutableSettings = true;
+    settings = {
+      packages = ["npm:pi-claude-subscription"];
+      skills = ["~/.config/agents/skills"];
+      # MCP servers turn codemode on too; this keeps it on without them.
+      defaultTools = ["+codemode"];
+    };
   };
+
+  # `/mcp` and `pi mcp add` write mcp.json, so merge the shared servers and keep the rest.
+  home.activation.piMcpServers = lib.mkIf (config.programs.mcp.enable && config.programs.mcp.servers != {}) (
+    lib.hm.dag.entryAfter ["linkGeneration"] (lib.hm.generators.mkImpureConfigMerger {
+      inherit pkgs;
+      format = "json";
+      empty = "{}";
+      mode = "600";
+      path = "${cfg.configDir}/mcp.json";
+      staticSettings = config.xdg.configFile."mcp/mcp.json".source;
+      jqOperation = "$dynamic * $static";
+    })
+  );
 }
