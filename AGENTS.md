@@ -29,7 +29,6 @@
 | Shared agent instructions and skills         | Home Manager        | `modules/home/agents.nix`, `agents/`                        |
 | ASD-STE100 standard for agents               | Private assets      | `packages.asd-ste100` in `nix-private-assets`               |
 | Claude Code settings and hooks               | Home Manager        | `modules/home/claude-code.nix`, `claude/`                   |
-| Codex package and hooks (personal)           | Home Manager        | `hosts/personal/home.nix`                                   |
 | Shell, Git, GPG, SSH, and managed files      | Home Manager        | `modules/home/*.nix`                                        |
 | Neovim package, plugins, parsers, and tools  | Nix                 | `packages/neovim.nix`                                       |
 | Neovim behavior                              | Packaged source     | `nvim/.config/nvim/`                                        |
@@ -84,30 +83,25 @@ remain host-local and mutable.
   in Nix. Effects belong to System Output, not to a device, so Audio Processing
   is off for every output device except the Topping DX3 Pro+.
 - `agents/AGENTS.md` is the global instruction file for every agent: Claude
-  Code (`~/.claude/CLAUDE.md`), Codex (`~/.codex/AGENTS.md`), and OpenCode
-  (`~/.config/opencode/AGENTS.md`). Home Manager links the shared skills to
-  `~/.claude/skills`. The `~/.agents/skills` directory links to the read-only
-  Nix store so Codex and OpenCode can read the regular skill files inside it.
+  Code (`~/.claude/CLAUDE.md`) and OpenCode (`~/.config/opencode/AGENTS.md`).
+  Home Manager links the shared skills to `~/.claude/skills`. The
+  `~/.agents/skills` directory links to the read-only Nix store so OpenCode can
+  read the regular skill files inside it.
   `~/.config/agents` links the whole `agents/` folder.
   Put vendor-specific settings and hooks in that vendor's module.
 - The `technical-english` skill reads ASD-STE100 Issue 9 (PDF and text copy)
   from `~/.local/share/asd-ste100`. Home Manager links it from the private
   `asd-ste100` package. ASD does not permit distribution, so never copy text
   from the standard into this repository. Claude Code and OpenCode have read
-  rules for the link and its Nix store target. Codex needs no rule because
-  `workspace-write` reads the full file system.
+  rules for the link and its Nix store target.
 - Claude Code is installed and configured through Home Manager. Its
   `settings.json`, `CLAUDE.md`, hooks, and managed skills are read-only links;
   never edit them in `~/.claude`. Keep work-private settings out of this repo.
-- Codex is installed and configured through Home Manager on the personal Mac
-  only. Its `AGENTS.md` and `hooks.json` are read-only links. Codex writes
-  `config.toml` and `rules/` itself, so they stay mutable. Activation merges
-  the declared MCP servers into `config.toml` (`mutableSettings`).
 - MuseScore is a personal Homebrew cask. `packages/mcp-musescore.nix` wraps the
   upstream `ghchen99/mcp-musescore` server, pinned by the `mcp-musescore`
   flake input. At first start, uv installs the versions in upstream `uv.lock`
   into `~/.cache/mcp-musescore/venv`. `programs.mcp` in
-  `hosts/personal/home.nix` registers it with Claude Code, Codex, and OpenCode.
+  `hosts/personal/home.nix` registers it with Claude Code and OpenCode.
   Activation copies the QML plugin into `~/Documents/MuseScore4/Plugins`;
   enabling and starting the plugin in MuseScore stays manual. The shared
   `mcp-musescore` and `musescore-drum-chart` skills in `agents/skills/` are

@@ -5,7 +5,7 @@
 }: {
   xdg.configFile.agents.source = ../../agents;
 
-  # Codex follows directory links and requires regular SKILL.md files.
+  # OpenCode reads regular SKILL.md files from this directory.
   home.file.".agents/skills".source = ../../agents/skills;
 
   # Private copy of ASD-STE100 for the technical-english skill.

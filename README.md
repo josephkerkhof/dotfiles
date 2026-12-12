@@ -28,7 +28,6 @@ configuration from the current hostname.
 | Shared agent rules/skills | Home Manager       | `modules/home/agents.nix`, `agents/` |
 | OpenCode                 | Home Manager        | `modules/home/opencode.nix`   |
 | Claude Code              | Home Manager        | `modules/home/claude-code.nix`, `claude/` |
-| Codex (personal)         | Home Manager        | `hosts/personal/home.nix`     |
 | Neovim package and tools | Nix                 | `packages/neovim.nix`         |
 | Neovim behavior          | Neovim source       | `nvim/.config/nvim/`          |
 | Workstation utility      | Nix/Home Manager    | `packages/workstation.*`      |
@@ -210,7 +209,7 @@ dependencies are part of the Nix package.
 
 ### Change agent instructions and skills
 
-- Edit `agents/AGENTS.md` for the global instructions of Claude Code, Codex, and OpenCode.
+- Edit `agents/AGENTS.md` for the global instructions of Claude Code and OpenCode.
 - Add or edit a skill folder in `agents/skills/`. Home Manager links the shared
   skills to `~/.claude/skills` and links `~/.agents/skills` to the read-only
   skill directory in the Nix store.
@@ -283,8 +282,7 @@ own mutable settings.
 
 MuseScore is a personal Homebrew cask. The `ghchen99/mcp-musescore` server is
 pinned by the `mcp-musescore` flake input and registered as `musescore` with
-Claude Code, Codex, and OpenCode through `programs.mcp` in
-`hosts/personal/home.nix`. At first start, uv installs the Python versions
+Claude Code and OpenCode through `programs.mcp` in `hosts/personal/home.nix`. At first start, uv installs the Python versions
 from upstream `uv.lock` into `~/.cache/mcp-musescore/venv`.
 
 Activation copies the QML plugin into `~/Documents/MuseScore4/Plugins`. Once,

@@ -1,7 +1,7 @@
 # Architecture and connection model
 
 ```text
-Claude Code / Codex / another MCP client
+Claude Code / another MCP client
                  │ MCP stdio
                  ▼
 server.py ─ FastMCP("MuseScore Assistant")
