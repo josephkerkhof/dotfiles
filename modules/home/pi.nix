@@ -16,6 +16,9 @@ in {
     mutableSettings = true;
     settings = {
       packages = ["npm:pi-claude-subscription"];
+      defaultProvider = "claude-sdk";
+      defaultModel = "claude-opus-5-5";
+      modelThinkingLevels."claude-sdk/claude-opus-5-5" = "xhigh";
       skills = ["~/.config/agents/skills"];
       # MCP servers turn codemode on too; this keeps it on without them.
       defaultTools = ["+codemode"];
