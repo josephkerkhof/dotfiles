@@ -32,6 +32,12 @@
       flake = false;
     };
 
+    pi = {
+      url = "github:earendil-works/pi/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-darwin-x64.follows = "nixpkgs";
+    };
+
     private-assets = {
       url = "git+ssh://git@github.com/josephkerkhof/nix-private-assets.git";
       inputs.nixpkgs.follows = "nixpkgs";
