@@ -29,13 +29,7 @@ in {
     # Pi installs a missing package when it starts.
     mutableSettings = true;
     settings = {
-      packages = [
-        "npm:pi-claude-subscription"
-        "npm:@earendil-works/pi-voice"
-      ];
-      defaultProvider = "claude-sdk";
-      defaultModel = "claude-opus-5-5";
-      modelThinkingLevels."claude-sdk/claude-opus-5-5" = "xhigh";
+      packages = ["npm:@earendil-works/pi-voice"];
       skills = ["~/.config/agents/skills"];
       # MCP servers turn codemode on too; this keeps it on without them.
       defaultTools = ["+codemode"];

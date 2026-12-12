@@ -55,12 +55,12 @@ the commands, the limits, and the troubleshooting.
 
 ### Pi (Both Macs)
 
-`pi-claude-subscription` uses the login of Claude Code. Before you use Pi, log
-in to Claude Code (`claude`, then `/login`).
+On the work Mac, log in to Claude Code (`claude`, then `/login`) before you use
+Pi. `pi-claude-subscription` uses that login.
 
-- Add a Pi package to `settings.packages` in `modules/home/pi.nix`, not with
+- Add a Pi package to `programs.pi-coding-agent.settings.packages`, not with
   `pi install`. Pi installs the package at the next start.
-- To remove a package, remove it from `settings.packages`, then run
+- To remove a package, remove it from the declaration, then run
   `pi remove <source>`. Activation does not remove packages.
 - To update the packages, run `pi update --extensions`.
 - Add MCP servers that have credentials or work-private names with
@@ -71,12 +71,12 @@ in to Claude Code (`claude`, then `/login`).
 Activation writes these settings each time. A change that you make in the
 application is lost at the next activation. Change the source instead:
 
-| Setting                                          | Source                                    |
-| ------------------------------------------------ | ----------------------------------------- |
-| OBS `Screencast` scene collection and profile    | `modules/home/obs.nix`                    |
-| Rex settings and themes                          | `modules/home/rex.nix`, `rex/themes.json` |
-| Pi voice settings (`/voice-settings`)            | `modules/home/pi.nix`                     |
-| Declared keys of Pi `settings.json`, `mcp.json`  | `modules/home/pi.nix`, `programs.mcp`     |
+| Setting                                         | Source                                              |
+| ----------------------------------------------- | --------------------------------------------------- |
+| OBS `Screencast` scene collection and profile   | `modules/home/obs.nix`                              |
+| Rex settings and themes                         | `modules/home/rex.nix`, `rex/themes.json`           |
+| Pi voice settings (`/voice-settings`)           | `modules/home/pi.nix`                               |
+| Declared keys of Pi `settings.json`, `mcp.json` | `programs.pi-coding-agent.settings`, `programs.mcp` |
 
 ## Remove an Application
 

@@ -22,8 +22,16 @@
     ];
   };
 
-  programs.zsh = {
-    shellAliases = {
+  programs = {
+    # Only this Mac has Claude Code, which pi-claude-subscription needs.
+    pi-coding-agent.settings = {
+      packages = ["npm:pi-claude-subscription"];
+      defaultProvider = "claude-sdk";
+      defaultModel = "claude-opus-5-5";
+      modelThinkingLevels."claude-sdk/claude-opus-5-5" = "xhigh";
+    };
+
+    zsh.shellAliases = {
       ae = "cd ~/code/ae";
       sail = "sh $([ -f sail ] && echo sail || echo vendor/bin/sail)";
     };
