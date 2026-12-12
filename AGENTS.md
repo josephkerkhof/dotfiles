@@ -8,9 +8,6 @@ delete the incorrect text in the same change.
 
 ## Documentation
 
-- Do not restate code, file names, option values, or command help in prose.
-- Write the reason for a line that is not obvious in a comment next to that
-  line. A comment has two lines or fewer.
 - Write manual steps, limits, and failures that are not obvious in `README.md`
   or in the README of the package.
 - Do not record test reports or change history in documentation. Put them in

@@ -24,6 +24,7 @@ in {
   programs.pi-coding-agent = {
     enable = true;
     package = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.pi;
+    context = ../../agents/AGENTS.md;
 
     # Pi writes its own state to settings.json, so merge the declared settings and keep the rest.
     # Pi installs a missing package when it starts.
