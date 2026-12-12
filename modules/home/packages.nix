@@ -6,7 +6,6 @@
   home.packages = with pkgs; [
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.workstation
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.homestar-console
-    inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.pi
     age
     blueutil
     cloudflared

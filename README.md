@@ -287,6 +287,21 @@ adapted copies of the upstream skills at rev `5e14d36`, with their upstream
 license. A flake update does not change them; copy and adapt them again by hand.
 Both hosts get the skills, but only the personal Mac has the server.
 
+### Pi coding agent (both Macs)
+
+The `pi` flake input follows the upstream `stable` branch. Use
+`nix flake update pi` to get a new Pi release.
+
+Add Pi packages to `piPackages` in `modules/home/pi.nix`, not with
+`pi install`. Activation adds them to `~/.pi/agent/settings.json` and keeps
+the other content of that file, because Pi writes its own state there. Pi
+installs a missing package when it starts. Use `pi update --extensions` to
+update the packages. Activation does not remove a package. To remove one,
+remove it from `piPackages` and run `pi remove <source>`.
+
+`pi-claude-subscription` sends Claude requests through the Claude Code login.
+Log in to Claude Code before you use it.
+
 ### Change the hosts file
 
 - Edit `modules/darwin/hosts.nix` for the public macOS hosts-file baseline.

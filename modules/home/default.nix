@@ -11,6 +11,7 @@
     ./neovim.nix
     ./obs.nix
     ./packages.nix
+    ./pi.nix
     ./programs.nix
     ./rex.nix
     ./shell.nix

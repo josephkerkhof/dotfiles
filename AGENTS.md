@@ -29,6 +29,7 @@
 | Shared agent instructions and skills         | Home Manager        | `modules/home/agents.nix`, `agents/`                        |
 | ASD-STE100 standard for agents               | Private assets      | `packages.asd-ste100` in `nix-private-assets`               |
 | Claude Code settings and hooks               | Home Manager        | `modules/home/claude-code.nix`, `claude/`                   |
+| Pi coding agent and Pi packages              | Home Manager        | `modules/home/pi.nix`, `pi` flake input                     |
 | Shell, Git, GPG, SSH, and managed files      | Home Manager        | `modules/home/*.nix`                                        |
 | Neovim package, plugins, parsers, and tools  | Nix                 | `packages/neovim.nix`                                       |
 | Neovim behavior                              | Packaged source     | `nvim/.config/nvim/`                                        |
@@ -95,6 +96,11 @@ remain host-local and mutable.
 - Claude Code is installed and configured through Home Manager. Its
   `settings.json`, `CLAUDE.md`, hooks, and managed skills are read-only links;
   never edit them in `~/.claude`. Keep work-private settings out of this repo.
+- Pi comes from the upstream `pi` flake input, which follows the `stable`
+  branch. Pi writes its own state to `~/.pi/agent/settings.json`, so
+  `modules/home/pi.nix` adds the declared Pi packages to that file on
+  activation and keeps all other content. Pi installs a missing package at
+  startup. Never link that file read-only.
 - MuseScore is a personal Homebrew cask. `packages/mcp-musescore.nix` wraps the
   upstream `ghchen99/mcp-musescore` server, pinned by the `mcp-musescore`
   flake input. At first start, uv installs the versions in upstream `uv.lock`
