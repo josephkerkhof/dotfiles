@@ -19,6 +19,7 @@ in {
       skills = ["~/.config/agents/skills"];
       # MCP servers turn codemode on too; this keeps it on without them.
       defaultTools = ["+codemode"];
+      showHardwareCursor = true;
     };
   };
 
