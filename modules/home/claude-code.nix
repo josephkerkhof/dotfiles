@@ -15,7 +15,7 @@ in {
     context = ../../agents/AGENTS.md;
     skills = ../../agents/skills;
 
-    # Same PHP server as Neovim and OpenCode.
+    # Same PHP server as Neovim.
     lspServers.phpantom = {
       command = lib.getExe inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.phpantom-lsp;
       args = ["--stdio"];

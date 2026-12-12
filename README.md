@@ -26,7 +26,6 @@ configuration from the current hostname.
 | OBS screencast scenes    | Home Manager/Brew   | `modules/home/obs.nix`        |
 | SoundSource headphone EQ | Home Manager/Brew   | `modules/home/soundsource.nix`, `soundsource/` |
 | Shared agent rules/skills | Home Manager       | `modules/home/agents.nix`, `agents/` |
-| OpenCode                 | Home Manager        | `modules/home/opencode.nix`   |
 | Claude Code              | Home Manager        | `modules/home/claude-code.nix`, `claude/` |
 | Neovim package and tools | Nix                 | `packages/neovim.nix`         |
 | Neovim behavior          | Neovim source       | `nvim/.config/nvim/`          |
@@ -209,22 +208,12 @@ dependencies are part of the Nix package.
 
 ### Change agent instructions and skills
 
-- Edit `agents/AGENTS.md` for the global instructions of Claude Code and OpenCode.
+- Edit `agents/AGENTS.md` for the global instructions of Claude Code.
 - Add or edit a skill folder in `agents/skills/`. Home Manager links the shared
-  skills to `~/.claude/skills` and links `~/.agents/skills` to the read-only
-  skill directory in the Nix store.
+  skills to `~/.claude/skills`.
 - The `technical-english` skill reads the ASD-STE100 standard from
   `~/.local/share/asd-ste100`. The private assets flake supplies it. Never copy
   text from the standard into this public repository.
-
-### Change OpenCode
-
-- Edit `modules/home/opencode.nix` for OpenCode settings and dependencies.
-- Edit `opencode/.config/opencode/` for managed command and theme sources.
-
-Automatic OpenCode language-server downloads are disabled. Language servers
-must come from Nix or the current project's devenv. Credentials, caches, and
-session data remain mutable outside the Nix store.
 
 ### Change Claude Code
 
@@ -282,7 +271,7 @@ own mutable settings.
 
 MuseScore is a personal Homebrew cask. The `ghchen99/mcp-musescore` server is
 pinned by the `mcp-musescore` flake input and registered as `musescore` with
-Claude Code and OpenCode through `programs.mcp` in `hosts/personal/home.nix`. At first start, uv installs the Python versions
+Claude Code through `programs.mcp` in `hosts/personal/home.nix`. At first start, uv installs the Python versions
 from upstream `uv.lock` into `~/.cache/mcp-musescore/venv`.
 
 Activation copies the QML plugin into `~/Documents/MuseScore4/Plugins`. Once,

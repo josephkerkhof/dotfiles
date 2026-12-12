@@ -76,12 +76,6 @@
       neovim = import ./packages/neovim.nix {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
       };
-      openai-usage = import ./packages/openai-usage.nix {
-        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-      };
-      opencode-v2 = import ./packages/opencode-v2.nix {
-        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-      };
       phpantom-lsp = nixpkgs.legacyPackages.aarch64-darwin.phpantom-lsp;
       mcp-musescore = import ./packages/mcp-musescore.nix {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
@@ -100,8 +94,6 @@
       mcp-musescore = self.packages.aarch64-darwin.mcp-musescore;
       mov2web = self.packages.aarch64-darwin.mov2web;
       neovim = self.packages.aarch64-darwin.neovim;
-      openai-usage = self.packages.aarch64-darwin.openai-usage;
-      opencode-v2 = self.packages.aarch64-darwin.opencode-v2;
       phpantom-lsp = self.packages.aarch64-darwin.phpantom-lsp;
       neovim-startup =
         nixpkgs.legacyPackages.aarch64-darwin.runCommand "neovim-startup-check" {
@@ -128,29 +120,6 @@
         } ''
           alejandra --check ${self}
           statix check ${self}
-          touch "$out"
-        '';
-      opencode-config =
-        nixpkgs.legacyPackages.aarch64-darwin.runCommand "opencode-config-check" {
-          nativeBuildInputs = [self.packages.aarch64-darwin.opencode-v2];
-        } ''
-          test_home="$TMPDIR/home"
-          mkdir -p "$test_home"/{config,data,state,cache}
-          cp -R ${self.darwinConfigurations.personal.config.home-manager.users.${username}.home.activationPackage}/home-files/.config/opencode \
-            "$test_home/config/opencode"
-          chmod -R u+w "$test_home/config/opencode"
-          export HOME="$test_home" \
-            XDG_CONFIG_HOME="$test_home/config" \
-            XDG_DATA_HOME="$test_home/data" \
-            XDG_STATE_HOME="$test_home/state" \
-            XDG_CACHE_HOME="$test_home/cache" \
-            OPENCODE_PURE=1
-          # macOS builds share the host network, so avoid the live service's port.
-          opencode service set port $((20000 + $$ % 20000))
-          status=0
-          opencode debug config >/dev/null || status=$?
-          opencode service stop
-          [ "$status" -eq 0 ]
           touch "$out"
         '';
       personal = self.darwinConfigurations.personal.system;

@@ -11,7 +11,6 @@ in {
       enable = true;
       servers.musescore.command = lib.getExe mcp-musescore;
     };
-    opencode.enableMcpIntegration = true;
   };
 
   # Copy, not link: ~/Documents syncs to iCloud, and MuseScore runs the plugin from there.

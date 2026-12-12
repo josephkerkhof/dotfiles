@@ -36,9 +36,8 @@ code is doing. I will grant you exceptions to this rule, but they must be approv
 # Agent configuration
 
 These instructions, the shared skills, and the managed agent settings and hooks are read-only links from `~/dotfiles`.
-Do not edit them in `~/.claude`, `~/.config/opencode`, `~/.config/agents`, or `~/.agents/skills`.
+Do not edit them in `~/.claude` or `~/.config/agents`.
 Change the sources in `~/dotfiles`, build, and ask me to activate:
 
 - `agents/`: these instructions and the skills that all agents share.
 - `claude/` and `modules/home/claude-code.nix`: Claude Code settings and hooks.
-- `opencode/` and `modules/home/opencode.nix`: OpenCode settings, commands, and themes.

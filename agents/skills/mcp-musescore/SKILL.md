@@ -23,7 +23,7 @@ Prefer a purpose-built CLI command when it is actually available in the current 
 - MuseScore Studio must be open with a score loaded.
 - The `musescore-mcp-websocket.qml` plugin must be enabled and running from MuseScore's Plugins menu.
 - The plugin must listen on `ws://localhost:8765`.
-- The workstation configuration registers the MCP server as `musescore` for Claude Code and OpenCode. The agent starts the server. Do not start, install, or configure a server yourself.
+- The workstation configuration registers the MCP server as `musescore` for Claude Code. The agent starts the server. Do not start, install, or configure a server yourself.
 - If the `musescore` tools are not available in this session, tell the user and stop. Only the personal Mac has the server.
 - Call `ping_musescore` to check the bridge.
 

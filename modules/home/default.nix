@@ -10,7 +10,6 @@
     ./homestar-console.nix
     ./neovim.nix
     ./obs.nix
-    ./opencode.nix
     ./packages.nix
     ./programs.nix
     ./rex.nix
