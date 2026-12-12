@@ -105,6 +105,10 @@ remain host-local and mutable.
   mutable `~/.pi/agent/mcp.json`; servers with credentials or work-private
   names stay host-local there. `modules/home/agents.nix` enables
   `programs.mcp` on both hosts with the keyless Exa server for web search.
+  `~/.pi/agent/pi-voice.json` is a read-only link generated from
+  `modules/home/pi.nix`, and the speech model is pinned there from the
+  pi-voice catalog. Change voice settings in `pi.nix`, never with
+  `/voice-settings`; activation replaces any file that `/voice-settings` writes.
 - MuseScore is a personal Homebrew cask. `packages/mcp-musescore.nix` wraps the
   upstream `ghchen99/mcp-musescore` server, pinned by the `mcp-musescore`
   flake input. At first start, uv installs the versions in upstream `uv.lock`
