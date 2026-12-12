@@ -104,24 +104,3 @@ Run `nix flake update`, or `nix flake update <input>` for one input. Review the
 A rollback restores only the Nix-managed state. It does not restore the Git
 checkout, `flake.lock`, applications, or application data. Repair or revert the
 repository before the next activation.
-
-## Merge Changes From kickstart.nvim
-
-`nvim/.config/nvim` started as a squashed Git subtree of
-[kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).
-
-1. Make a temporary branch: `git switch -c update/kickstart`.
-2. Pull the upstream changes:
-
-   ```sh
-   git subtree pull --prefix nvim/.config/nvim \
-     https://github.com/nvim-lua/kickstart.nvim.git master --squash
-   ```
-
-3. Resolve the conflicts.
-4. Remove each runtime installer that the update adds, for example Lazy, Mason,
-   `vim.pack`, or Treesitter downloads. Declare the dependencies in
-   `packages/neovim.nix`.
-5. Run `workstation test`. The `neovim-startup` check finds only Lazy and
-   Mason, so review the diff for other installers.
-6. Merge the branch into `main`.
