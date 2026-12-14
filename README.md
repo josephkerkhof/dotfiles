@@ -2,13 +2,13 @@
 
 This repository declares Joseph's two Apple Silicon Macs with Determinate Nix,
 nix-darwin, Home Manager, nix-homebrew, and a private assets flake. The code is
-the reference. This file gives only the manual steps and the procedures that
-the code cannot show. The rules for changes are in [AGENTS.md](AGENTS.md).
+the reference. This file gives only the manual steps and the procedures that the
+code cannot show. The rules for changes are in [AGENTS.md](AGENTS.md).
 
 ## Apply a Change
 
-Run `workstation apply` in `~/dotfiles`. The command builds the configuration
-of this Mac, then asks before it activates the configuration. Run
+Run `workstation apply` in `~/dotfiles`. The command builds the configuration of
+this Mac, then asks before it activates the configuration. Run
 `workstation help` for the other commands.
 
 ## Set Up a New Mac
@@ -30,28 +30,28 @@ of this Mac, then asks before it activates the configuration. Run
 1. Open SoundSource. Install the ARK audio driver with your admin password.
 2. Give System Audio Access and Microphone Access.
 3. In the License window, enter the name and code from the purchase email.
-4. Under **System → Output**, add **Headphone EQ**. Select
-   **Add Other Profile…**, press Command-Shift-G, and open
+4. Under **System → Output**, add **Headphone EQ**. Select **Add Other
+   Profile…**, press Command-Shift-G, and open
    `~/.config/soundsource/Beyerdynamic DT 1990 (analytic earpads).txt`.
 5. In the Audio Devices window, set **Advanced → Audio Processing** to off for
    each output device except the DX3 Pro+. Do this again for each new device.
 6. Keep the app effects flat and Boost off.
 
-SoundSource applies Output effects to the system output, not to one device.
-Step 5 keeps the EQ off the other devices. SoundSource copies the profile when
-it loads it. Thus, after you change the file, load the profile again.
+SoundSource applies Output effects to the system output, not to one device. Step
+5 keeps the EQ off the other devices. SoundSource copies the profile when it
+loads it. Thus, after you change the file, load the profile again.
 
 ### Homestar Console (Both Macs)
 
 Run `homestar-console configure` one time in a terminal to enter the iDRAC
-credentials. The [package README](packages/homestar-console/README.md) gives
-the commands, the limits, and the troubleshooting.
+credentials. The [package README](packages/homestar-console/README.md) gives the
+commands, the limits, and the troubleshooting.
 
 ### MuseScore MCP Server (Personal Mac)
 
 1. In **Plugins → Plugin Manager**, enable **MuseScore API Server** one time.
-2. Before an agent uses the MuseScore tools, open a score and select
-   **Plugins → MuseScore API Server**.
+2. Before an agent uses the MuseScore tools, open a score and select **Plugins →
+   MuseScore API Server**.
 
 ### Pi (Both Macs)
 
@@ -63,8 +63,8 @@ Pi. `pi-claude-subscription` uses that login.
 - To remove a package, remove it from the declaration, then run
   `pi remove <source>`. Activation does not remove packages.
 - To update the packages, run `pi update --extensions`.
-- Add MCP servers that have credentials or work-private names with
-  `pi mcp add`, not in this repository.
+- Add MCP servers that have credentials or work-private names with `pi mcp add`,
+  not in this repository.
 
 ### browse (Work Mac)
 
