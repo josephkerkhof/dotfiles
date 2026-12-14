@@ -66,6 +66,25 @@ Pi. `pi-claude-subscription` uses that login.
 - Add MCP servers that have credentials or work-private names with
   `pi mcp add`, not in this repository.
 
+### browse (Work Mac)
+
+browse lets Pi and Claude Code use Chrome. Pair Chrome with browse one time:
+
+1. Start Chrome. If Chrome shows a prompt for the browse extension, enable the
+   extension.
+2. In a terminal, run `browse pair`.
+3. In Chrome, open **Extensions → browse → Options**.
+4. Click **Pair with a code**.
+5. Enter the code from step 2.
+6. Click **Connect**.
+
+Do not run `browse install` or `browse update`. These commands copy browse to
+`~/.local/bin`, and Nix does not control that copy.
+
+To update browse, change `version` and `hash` in `packages/browse.nix`. After
+activation, run `browse restart`. Until the relay restarts, it continues to use
+the previous version.
+
 ## Settings That Activation Overwrites
 
 Activation writes these settings each time. A change that you make in the

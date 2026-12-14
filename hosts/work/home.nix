@@ -4,7 +4,10 @@
   pkgs,
   ...
 }: {
-  imports = [../../modules/home/claude-code.nix];
+  imports = [
+    ../../modules/home/browse.nix
+    ../../modules/home/claude-code.nix
+  ];
 
   home = {
     packages = [

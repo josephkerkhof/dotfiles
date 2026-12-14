@@ -76,6 +76,9 @@
     darwinConfigurations.work = mkDarwin "work" ./hosts/work;
 
     packages.aarch64-darwin = {
+      browse = import ./packages/browse.nix {
+        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+      };
       homestar-console = import ./packages/homestar-console {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
       };
@@ -96,6 +99,7 @@
     };
 
     checks.aarch64-darwin = {
+      browse = self.packages.aarch64-darwin.browse;
       homestar-console = self.packages.aarch64-darwin.homestar-console;
       mcp-musescore = self.packages.aarch64-darwin.mcp-musescore;
       mov2web = self.packages.aarch64-darwin.mov2web;
