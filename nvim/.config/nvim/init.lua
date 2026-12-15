@@ -485,7 +485,10 @@ vim.lsp.enable 'devenv'
 
 require('conform').setup {
   notify_on_error = false,
-  format_on_save = { lsp_format = 'fallback' },
+  format_on_save = function(bufnr)
+    if vim.fs.basename(vim.api.nvim_buf_get_name(bufnr)) == 'CHANGELOG.md' then return nil end
+    return { lsp_format = 'fallback' }
+  end,
   formatters_by_ft = {
     go = { 'goimports' },
     html = { 'prettier' },
