@@ -500,6 +500,17 @@ require('conform').setup {
     yaml = { 'prettier' },
   },
   formatters = {
+    -- goimports puts a module path without a dot in its first element into the standard library group.
+    goimports = {
+      prepend_args = function(_, ctx)
+        local go_mod = vim.fs.find('go.mod', { upward = true, path = ctx.dirname })[1]
+        for _, line in ipairs(go_mod and vim.fn.readfile(go_mod) or {}) do
+          local module = line:match '^module%s+(%S+)'
+          if module then return module:match '^[^/]*%.' and {} or { '-local', module } end
+        end
+        return {}
+      end,
+    },
     prettier_markdown = { inherit = 'prettier', prepend_args = { '--prose-wrap', 'always', '--print-width', '80' } },
   },
 }
