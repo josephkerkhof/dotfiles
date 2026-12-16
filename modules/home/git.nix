@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   home = {
     packages = [pkgs.pinentry_mac];
 
@@ -8,6 +12,16 @@
       grab
       pinentry-program ${pkgs.pinentry_mac}/bin/pinentry-mac
     '';
+  };
+
+  # An agent from an earlier login session cannot open pinentry-mac in the
+  # current session, so stop it at login.
+  launchd.agents.gpg-agent-reset = {
+    enable = true;
+    config = {
+      ProgramArguments = ["${config.programs.gpg.package}/bin/gpgconf" "--kill" "gpg-agent"];
+      RunAtLoad = true;
+    };
   };
 
   programs = {
