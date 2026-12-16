@@ -30,6 +30,7 @@
       fileset = lib.fileset.unions [
         ../nvim/.config/nvim/colors
         ../nvim/.config/nvim/lua
+        ../nvim/.config/nvim/queries
         ../nvim/.config/nvim/spell
       ];
     };
@@ -111,6 +112,7 @@
       phpdoc
       query
       rust
+      sql
       toml
       vim
       vimdoc

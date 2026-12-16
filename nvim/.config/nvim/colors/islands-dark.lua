@@ -238,6 +238,8 @@ hl('@lsp.type.parameter', { fg = c.fg })
 hl('@lsp.type.enumMember', { fg = c.member })
 hl('@lsp.type.keyword', { fg = c.keyword })
 hl('@lsp.type.comment', { link = 'Comment' })
+-- gopls marks whole strings, which hides injected SQL; Treesitter colors strings already.
+hl('@lsp.type.string', {})
 hl('@lsp.mod.readonly', { fg = c.member })
 
 -- ── PHP-specific (matches JetBrains' PHP scheme, not the generic one) ────
