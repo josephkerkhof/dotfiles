@@ -35,6 +35,7 @@ in {
       # MCP servers turn codemode on too; this keeps it on without them.
       defaultTools = ["+codemode"];
       showHardwareCursor = true;
+      hideThinkingBlock = true;
     };
   };
 
