@@ -59,10 +59,12 @@ On the work Mac, log in to Claude Code (`claude`, then `/login`) before you use
 Pi. `pi-claude-subscription` uses that login.
 
 - Add a Pi package to `programs.pi-coding-agent.settings.packages`, not with
-  `pi install`. Pi installs the package at the next start.
+  `pi install`. Always pin the exact version (`npm:<name>@<version>`). Pi
+  installs the package at the next start.
+- To update a package, change the pinned version in the declaration and
+  activate. `pi update --extensions` does not update pinned packages.
 - To remove a package, remove it from the declaration, then run
   `pi remove <source>`. Activation does not remove packages.
-- To update the packages, run `pi update --extensions`.
 - Pi and Claude Code use one memory directory for each project: `~/.local/share/agent-memory/projects/<slug>/memory`. Claude Code uses it through the symlink at `~/.claude/projects/<slug>/memory`. The `agent-memory` Pi extension makes the same symlink when Pi starts in a new project. If Claude Code created a real memory directory first, the next Pi session in that project moves it and adds the symlink.
 - Declare MCP servers in `programs.mcp.servers`. Pi and Claude Code use the
   same list. Put work-private servers in the private assets flake.
