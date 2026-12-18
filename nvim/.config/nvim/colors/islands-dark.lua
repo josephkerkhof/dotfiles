@@ -66,8 +66,9 @@ local c = {
 local function hl(group, spec) vim.api.nvim_set_hl(0, group, spec) end
 
 -- ── Editor UI ────────────────────────────────────────────────────────────
-hl('Normal', { fg = c.fg, bg = c.bg })
-hl('NormalNC', { fg = c.fg, bg = c.bg })
+-- No editor background: the terminal draws it, so Rex window transparency shows through.
+hl('Normal', { fg = c.fg, bg = c.none })
+hl('NormalNC', { fg = c.fg, bg = c.none })
 hl('NormalFloat', { fg = c.fg, bg = c.bg_panel })
 hl('FloatBorder', { fg = c.border, bg = c.bg_panel })
 hl('FloatTitle', { fg = c.fg_bright, bg = c.bg_panel, bold = true })
@@ -77,9 +78,9 @@ hl('CursorColumn', { bg = c.bg_cursorln })
 hl('ColorColumn', { bg = c.bg_hl })
 hl('LineNr', { fg = c.line_nr })
 hl('CursorLineNr', { fg = c.line_nr_act, bold = true })
-hl('SignColumn', { bg = c.bg })
+hl('SignColumn', { bg = c.none })
 hl('Folded', { fg = c.fg_muted, bg = c.bg_panel })
-hl('FoldColumn', { fg = c.line_nr, bg = c.bg })
+hl('FoldColumn', { fg = c.line_nr, bg = c.none })
 hl('WinSeparator', { fg = c.border })
 hl('VertSplit', { fg = c.border })
 hl('Visual', { bg = c.sel })
@@ -96,8 +97,8 @@ hl('IndentBlanklineContextChar', { fg = c.indent_act })
 hl('Directory', { fg = c.func })
 hl('Title', { fg = c.member, bold = true })
 hl('Conceal', { fg = c.fg_dim })
-hl('WinBar', { fg = c.fg, bg = c.bg })
-hl('WinBarNC', { fg = c.fg_muted, bg = c.bg })
+hl('WinBar', { fg = c.fg, bg = c.none })
+hl('WinBarNC', { fg = c.fg_muted, bg = c.none })
 
 -- popup menu / statusline / tabs
 hl('Pmenu', { fg = c.fg, bg = c.bg_panel })
@@ -107,7 +108,7 @@ hl('PmenuThumb', { bg = c.border_alt })
 hl('StatusLine', { fg = c.fg, bg = c.bg_panel })
 hl('StatusLineNC', { fg = c.fg_muted, bg = c.bg_panel })
 hl('TabLine', { fg = c.fg_muted, bg = c.bg_panel })
-hl('TabLineSel', { fg = c.fg_bright, bg = c.bg })
+hl('TabLineSel', { fg = c.fg_bright, bg = c.none })
 hl('TabLineFill', { bg = c.bg_panel })
 hl('WildMenu', { fg = c.fg_bright, bg = c.sel })
 
