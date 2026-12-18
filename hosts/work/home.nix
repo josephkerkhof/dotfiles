@@ -37,6 +37,7 @@
         headers.CONTEXT7_API_KEY = "\${CONTEXT7_API_KEY}";
       };
       guru.url = "https://mcp.api.getguru.com/mcp";
+      linear.url = "https://mcp.linear.app/mcp";
       playwright.command = lib.getExe pkgs.playwright-mcp;
       tableplus.command = "/Applications/TablePlus.app/Contents/MacOS/tableplus-mcp";
     };
