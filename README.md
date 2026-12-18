@@ -63,8 +63,14 @@ Pi. `pi-claude-subscription` uses that login.
 - To remove a package, remove it from the declaration, then run
   `pi remove <source>`. Activation does not remove packages.
 - To update the packages, run `pi update --extensions`.
-- Add MCP servers that have credentials or work-private names with `pi mcp add`,
-  not in this repository.
+- Declare MCP servers in `programs.mcp.servers`. Pi and Claude Code use the
+  same list. Put work-private servers in the private assets flake.
+- Do not write a credential in a declaration. Export it in `~/.secrets` and
+  refer to it as `${NAME}`. Only interactive zsh loads `~/.secrets`. An agent
+  that starts from a different process does not get the credential.
+- To remove a declared server, remove the declaration, then run
+  `pi mcp remove <name>`. Activation does not remove servers from Pi
+  `mcp.json`.
 
 ### browse (Work Mac)
 

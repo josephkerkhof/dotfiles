@@ -26,6 +26,21 @@
   };
 
   programs = {
+    # Credentials come from ~/.secrets, which only interactive zsh loads.
+    mcp.servers = {
+      github = {
+        url = "https://api.githubcopilot.com/mcp";
+        headers.Authorization = "Bearer \${GITHUB_TOKEN}";
+      };
+      context7 = {
+        url = "https://mcp.context7.com/mcp";
+        headers.CONTEXT7_API_KEY = "\${CONTEXT7_API_KEY}";
+      };
+      guru.url = "https://mcp.api.getguru.com/mcp";
+      playwright.command = lib.getExe pkgs.playwright-mcp;
+      tableplus.command = "/Applications/TablePlus.app/Contents/MacOS/tableplus-mcp";
+    };
+
     # Only this Mac has Claude Code, which pi-claude-subscription needs.
     pi-coding-agent.settings = {
       packages = ["npm:pi-claude-subscription"];

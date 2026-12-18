@@ -14,6 +14,7 @@ in {
     enable = true;
     context = ../../agents/AGENTS.md;
     skills = ../../agents/skills;
+    enableMcpIntegration = true;
 
     # Same PHP server as Neovim.
     lspServers.phpantom = {

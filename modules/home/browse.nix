@@ -5,10 +5,6 @@
   ...
 }: let
   inherit (inputs.self.packages.${pkgs.stdenv.hostPlatform.system}) browse;
-  server = {
-    command = lib.getExe browse;
-    args = ["mcp"];
-  };
 in {
   home = {
     packages = [browse];
@@ -19,8 +15,8 @@ in {
     };
   };
 
-  programs = {
-    mcp.servers.browse = server;
-    claude-code.mcpServers.browse = server;
+  programs.mcp.servers.browse = {
+    command = lib.getExe browse;
+    args = ["mcp"];
   };
 }

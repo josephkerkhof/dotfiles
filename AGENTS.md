@@ -33,8 +33,8 @@ delete the incorrect text in the same change.
   application data.
 - Private metadata goes in the private assets flake (`nix-private-assets`), not
   in this public repository. Examples are the work Git identity for
-  `~/code/ae/`, the work SSH hosts, the Homestar connection data, and the
-  private `/etc/hosts` mappings.
+  `~/code/ae/`, the work SSH hosts, the work MCP servers, the Homestar
+  connection data, and the private `/etc/hosts` mappings.
 - These host-local files stay mutable and outside Nix: `~/.ssh/config.local`,
   `~/.ssh/known_hosts`, `~/.config/homestar-console/credentials.json`, and the
   MCP servers that `pi mcp add` writes to `~/.pi/agent/mcp.json`.
