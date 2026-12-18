@@ -44,8 +44,8 @@
     # Only this Mac has Claude Code, which pi-claude-subscription needs.
     pi-coding-agent.settings = {
       packages = ["npm:pi-claude-subscription"];
-      defaultProvider = "claude-sdk";
-      defaultModel = "claude-opus-5-5";
+      defaultProvider = "opencode-go";
+      defaultModel = "deepseek-v4.1-flash";
       modelThinkingLevels."claude-sdk/claude-opus-5-5" = "xhigh";
     };
 
