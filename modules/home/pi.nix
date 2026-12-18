@@ -41,6 +41,7 @@ in {
   home = {
     file = {
       ${voiceModel.cachePath}.source = voiceModel.src;
+      "${cfg.configDir}/extensions/agent-memory.ts".source = ../../pi/extensions/agent-memory.ts;
 
       # `/voice-settings` replaces this link with a file; activation restores it.
       "${cfg.configDir}/pi-voice.json" = {
