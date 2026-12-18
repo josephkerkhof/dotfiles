@@ -34,6 +34,13 @@ in {
     "Workspace.darkThemeID" = islandsDark.id;
     "Workspace.lightThemeID" = "merino-light";
     "Workspace.interfaceStyle" = "blendTheme";
+    "Workspace.experiments.isAdvancedAppearanceEnabled" = true;
+    "Workspace.experiments.reflectsHighlightedEdges" = false;
+    "Workspace.usesAdvancedCustomization" = true;
+    "Workspace.windowTransparencyPercent" = 50;
+    "Workspace.windowBlurPercent" = 100;
+    "Workspace.usesInactiveWindowStyles" = true;
+    "Workspace.usesStandardInactiveWindowPaneStyles" = true;
     "Workspace.paneDensity" = "compact";
     "Workspace.inactivePaneFadeMode" = "both";
     "Workspace.activityGrouping" = "priority";
