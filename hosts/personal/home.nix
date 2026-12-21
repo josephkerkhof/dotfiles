@@ -8,6 +8,7 @@
 in {
   programs.mcp.servers.musescore.command = lib.getExe mcp-musescore;
   programs.pi-coding-agent.settings.packages = ["npm:pi-openai-toolkit@0.25.2"];
+  workstation.pi.mcpConfig = ../../pi/mcp.json;
 
   # Copy, not link: ~/Documents syncs to iCloud, and MuseScore runs the plugin from there.
   home.activation.museScoreMcpPlugin = lib.hm.dag.entryAfter ["writeBoundary"] ''

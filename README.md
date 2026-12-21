@@ -65,15 +65,28 @@ Pi. `pi-claude-subscription` uses that login.
   activate. `pi update --extensions` does not update pinned packages.
 - To remove a package, remove it from the declaration, then run
   `pi remove <source>`. Activation does not remove packages.
-- Pi and Claude Code use one memory directory for each project: `~/.local/share/agent-memory/projects/<slug>/memory`. Claude Code uses it through the symlink at `~/.claude/projects/<slug>/memory`. The `agent-memory` Pi extension makes the same symlink when Pi starts in a new project. If Claude Code created a real memory directory first, the next Pi session in that project moves it and adds the symlink.
-- Declare MCP servers in `programs.mcp.servers`. Pi and Claude Code use the
-  same list. Put work-private servers in the private assets flake.
+- Pi and Claude Code use one memory directory for each project:
+  `~/.local/share/agent-memory/projects/<slug>/memory`. Claude Code uses it
+  through the symlink at `~/.claude/projects/<slug>/memory`. The `agent-memory`
+  Pi extension makes the same symlink when Pi starts in a new project. If Claude
+  Code created a real memory directory first, the next Pi session in that
+  project moves it and adds the symlink.
+- Declare MCP servers for Pi and Claude Code in `programs.mcp.servers`. Put
+  work-private servers in the private assets flake.
 - Do not write a credential in a declaration. Export it in `~/.secrets` and
   refer to it as `${NAME}`. Only interactive zsh loads `~/.secrets`. An agent
   that starts from a different process does not get the credential.
 - To remove a declared server, remove the declaration, then run
-  `pi mcp remove <name>`. Activation does not remove servers from Pi
-  `mcp.json`.
+  `pi mcp remove <name>`. Activation does not remove servers from Pi `mcp.json`.
+
+### Safari
+
+Do these steps one time before you use Safari from Pi:
+
+1. Run `/usr/bin/safaridriver --enable`.
+2. In **Safari → Settings → Advanced**, select **Show features for web
+   developers**.
+3. In **Safari → Settings → Developer**, select **Allow remote automation**.
 
 ### browse (Work Mac)
 
@@ -99,12 +112,13 @@ the previous version.
 Activation writes these settings each time. A change that you make in the
 application is lost at the next activation. Change the source instead:
 
-| Setting                                         | Source                                              |
-| ----------------------------------------------- | --------------------------------------------------- |
-| OBS `Screencast` scene collection and profile   | `modules/home/obs.nix`                              |
-| Rex settings and themes                         | `modules/home/rex.nix`, `rex/themes.json`           |
-| Pi voice settings (`/voice-settings`)           | `modules/home/pi.nix`                               |
-| Declared keys of Pi `settings.json`, `mcp.json` | `programs.pi-coding-agent.settings`, `programs.mcp` |
+| Setting                                       | Source                                    |
+| --------------------------------------------- | ----------------------------------------- |
+| OBS `Screencast` scene collection and profile | `modules/home/obs.nix`                    |
+| Rex settings and themes                       | `modules/home/rex.nix`, `rex/themes.json` |
+| Pi voice settings (`/voice-settings`)         | `modules/home/pi.nix`                     |
+| Declared keys of Pi `settings.json`           | `programs.pi-coding-agent.settings`       |
+| Declared keys of Pi `mcp.json`                | `programs.mcp`, `pi/mcp.json`             |
 
 ## Remove an Application
 
