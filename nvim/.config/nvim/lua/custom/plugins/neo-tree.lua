@@ -4,9 +4,10 @@ require('neo-tree').setup {
   filesystem = {
     -- Track the active buffer, JetBrains autoscroll-from-source style.
     follow_current_file = { enabled = true },
-    -- Show dotfiles; keep .git itself out of the tree.
+    -- Show dotfiles and gitignored files dimmed; keep .git itself out of the tree.
     filtered_items = {
       hide_dotfiles = false,
+      hide_gitignored = false,
       never_show = { '.git' },
     },
     window = {
