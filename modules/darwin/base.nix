@@ -7,6 +7,7 @@
   ...
 }: {
   determinateNix.enable = true;
+  services.cloudflare-family-dns.enable = lib.mkDefault true;
 
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["claude-code"];
 

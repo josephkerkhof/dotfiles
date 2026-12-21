@@ -63,6 +63,7 @@
           nix-homebrew.darwinModules.nix-homebrew
           home-manager.darwinModules.home-manager
           ./modules/darwin/base.nix
+          ./modules/darwin/cloudflare-family-dns.nix
           ./modules/darwin/hosts.nix
           ./modules/darwin/homebrew.nix
           ./modules/darwin/defaults.nix

@@ -25,6 +25,49 @@ this Mac, then asks before it activates the configuration. Run
 
 ## Manual Application Steps
 
+### Cloudflare for Families DNS (Both Macs)
+
+After activation, install the profile from a local macOS session:
+
+1. Run `install-cloudflare-family-dns` to open
+   `/etc/cloudflare-family-dns.mobileconfig`.
+2. In **System Settings → General → Device Management**, select
+   **Cloudflare for Families**.
+3. Click **Install** and approve with an administrator account.
+
+Nix manages the profile file, not the installed profile. Activation does not
+open the file or change DNS. If you change the profile, activate the new
+configuration, then do the installation steps again. Keep the identifiers and
+UUIDs the same so macOS can replace the installed profile.
+
+To stop the filter, remove **Cloudflare for Families** in **Device Management**.
+To also remove the file and command from a Mac, set
+`services.cloudflare-family-dns.enable = false;` in its host module and activate.
+Deactivation of this option and Nix rollbacks do not remove the installed profile.
+Apple marks this payload deprecated in macOS 27.
+
+**DNS test**
+
+1. On Wi-Fi, open [Cloudflare Connection Information](https://1.1.1.1/help).
+   Make sure that **Connected to 1.1.1.1** and **Using DNS over HTTPS (DoH)**
+   both show **Yes**.
+2. Open [the adult-content test](https://nudity.testcategory.com/) and
+   [the malware test](https://malware.testcategory.com/). Neither page must load.
+3. Make sure that an ordinary website loads.
+4. Repeat the test on Ethernet. Disconnect from Wi-Fi first.
+5. Run a Shortcut that uses Cloud Pro with Broad World Knowledge to make sure
+   that it operates as before.
+
+For a baseline DNS test, use a browser that uses the macOS resolver. If policy
+permits, temporarily disable iCloud Private Relay and disconnect the VPN. Private
+Relay and browser-specific DNS can send queries through a different resolver.
+
+Do the DNS test again with your usual settings. A corporate VPN or split DNS can
+use a different resolver for some or all domains. If you use split DNS, make sure
+that internal names still resolve. `scutil --dns` shows resolver scopes, but does
+not prove that a browser uses DoH. If a conflict occurs on the work Mac, speak to
+IT before you change managed settings.
+
 ### SoundSource (Both Macs)
 
 1. Open SoundSource. Install the ARK audio driver with your admin password.
