@@ -42,9 +42,12 @@
       tableplus.command = "/Applications/TablePlus.app/Contents/MacOS/tableplus-mcp";
     };
 
-    # Only this Mac has Claude Code, which pi-claude-subscription needs.
     pi-coding-agent.settings = {
-      packages = ["npm:pi-claude-subscription@0.2.5"];
+      packages = [
+        "npm:@opencode/console@0.1.18"
+        # Only this Mac has Claude Code, which pi-claude-subscription needs.
+        "npm:pi-claude-subscription@0.2.5"
+      ];
       defaultProvider = "opencode-go";
       defaultModel = "deepseek-v4.1-flash";
       modelThinkingLevels."claude-sdk/claude-opus-5-5" = "xhigh";
