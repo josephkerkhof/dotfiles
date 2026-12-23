@@ -39,7 +39,10 @@ in {
       # Pi installs a missing package when it starts.
       mutableSettings = true;
       settings = {
-        packages = ["npm:@earendil-works/pi-voice@0.2.0"];
+        packages = [
+          "npm:@earendil-works/pi-voice@0.2.0"
+          "npm:@opencode/console@0.1.18"
+        ];
         skills = ["~/.config/agents/skills"];
         # MCP servers turn codemode on too; this keeps it on without them.
         defaultTools = ["+codemode"];
