@@ -1,12 +1,12 @@
 {pkgs}:
 pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "browse";
-  version = "0.4.0";
+  version = "0.5.2";
 
   # The hash is dist.integrity from https://registry.npmjs.org/@opencode/browse-darwin-arm64/<version>.
   src = pkgs.fetchurl {
     url = "https://registry.npmjs.org/@opencode/browse-darwin-arm64/-/browse-darwin-arm64-${finalAttrs.version}.tgz";
-    hash = "sha512-mRve/mC5Y1HORgX9TmyZB0nrfG5dlWQwRnmauxt4Ovpr7AcGg+wRPDLX8tCKLYu22tVI270r8XkSn/l6aUEVsA==";
+    hash = "sha512-lh3VX2mter+z9w5kTDw40vUw3qEFaYvqtja5EPkjG7YqCVvTrcyS3vbSrVniLcP5V17vHgaM3iC8ElUYUA8pjg==";
   };
 
   installPhase = ''
