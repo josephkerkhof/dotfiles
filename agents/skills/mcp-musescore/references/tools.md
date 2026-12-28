@@ -2,15 +2,31 @@
 
 This reference describes the tools currently registered by `server.py` and the JSON actions sent to the MuseScore QML plugin. Use the Python function names when calling MCP. Use the camelCase action names only inside `processSequence`.
 
-The server currently registers 73 public tools.
+The server currently registers 108 public tools.
 
 Bars are named as printed in the score, the way the user names them: pass the number the user says, as an int or a string. A pickup bar is bar 0. A number printed on two bars (a split bar, or a section that counts from 1 again) is `"12a"` and `"12b"`; a bare `12` is then refused with a question to ask the user. A bar that isn't printed (e.g. 10 after `number_bars_as_played` jumps from 8 to 17) is refused with the score's numbering. Replies, errors and suggested tool calls use printed bars too. The `int` measure parameters below take such a bar.
+
+## Multiple windows and native notation
+
+Open a score and click **Start bridge** on the **MCP** tab next to Properties, Layout and Palettes. Each new window has its own bridge. Closing the tab keeps the bridge connected. Use **Plugins → MuseScore MCP (multi-score)** to show it again.
+
+- Call `list_musescore_instances`, then `select_musescore_instance` with the exact instance ID. Select again after reopening or replacing a score. Use `get_score(instance_id=..., format="json")` to read another score without changing the edit target.
+- `create_score` and `open_score` launch a window. When `ready` is false, start the bridge there and list instances again. Check the document with `get_score_file_info`. Use `save_score` for native scores or `save_score_copy` for a clean MSCZ copy. `export_score` accepts an optional instance ID. The same export directory policy applies to all formats.
+- Use `get_voice_content` before `create_voice`, `clear_voice`, `add_voice_note`, `add_voice_rest`, `add_voice_tie` or `exchange_voices`. These and the other voice tools below use voice slots 1–4 and measure positions starting at 1, including the pickup. A write replaces the contents at the specified position. `add_voice_tie(staff, voice, measure, offset_ticks, pitches)` only ties existing notes to the next chord of that voice, also across a barline; add ties last, because the other voice tools reject tied notes.
+- `write_voice_notes(staff, voice, events)` - Write up to 500 notes, chords and rests of one voice in one call and one undo step, e.g. whole bars. Each event has `measure`, `offset_ticks`, `duration`, `pitches` (MIDI numbers, or names such as `"Cb3"` that also fix the spelling; `[]` is a rest) and `tie` (to the next chord). Either every event is written or none.
+- `clear_voice_range(staff, voice, measure, duration, offset_ticks)` - Turn part of a measure into rests. Chords that start in it go entirely; a chord held into it is shortened.
+- `find_voice_tie_candidates(staff, voice, first_measure, last_measure, barlines_only)` - List repeated pitches that could be tied, without changing anything. Choose the ones that are really held.
+- `remove_voice_tie(staff, voice, measure, offset_ticks, pitches)` - Remove the ties that start at a chord; the notes stay.
+- **Shorter over longer:** `add_voice_note`, `add_voice_rest` and `write_voice_notes` replace a longer note that starts in the written time entirely; what remains of it becomes a rest. A position inside an existing note is refused: shorten that note with `clear_voice_range` first.
+- **Lengths:** a length that no single note can show (5/8) is written as tied notes. A failed voice command is reported as a tool error.
+- Use `read_notation_events` before `apply_notation_plan`, `arrange_notation_parts` or `finish_notation_layout`. These plans use zero-based voices and staff indices. Keep the document identity and fingerprint returned by the read. Use `apply_pedal_plan`, `apply_let_ring_plan` and `apply_staff_text_plan` for their respective markings.
+- Read `read_tablature_state` before using `apply_tablature_plan` or `apply_attack_relocation_plan`. Review edits before saving. The local commands run individually outside the sequence tool.
 
 ## Connection and score inspection
 
 | MCP tool | Parameters | What it does |
 |---|---|---|
-| `connect_to_musescore` | none | Opens the WebSocket client connection to `ws://localhost:8765`. Returns `{success: bool}`. |
+| `connect_to_musescore` | none | Ensures the local broker is available on port 8766 and reports each connected score: name, file path, unsaved changes and instance ID. |
 | `ping_musescore` | none | Sends the `ping` action. A healthy plugin returns `pong`. |
 | `get_score` | `start_measure` (default: the first bar), `end_measure: int \| None = None`, `staves: list[int] \| None = None`, `format: "lilypond" \| "json" = "lilypond"` | Reads a window of the score (16 bars by default) as LilyPond with a `% bar N` comment (the bar as printed) at every barline, or as the raw JSON analysis. The header lists the score's bars, e.g. `Bars: 0-64`; page through long scores with `start_measure`, and read only some staves of large scores with `staves`. |
 | `render` | `page: int \| None = None`, `measures: str \| None = None` (e.g. `"49-62"`, as printed) | The score as MuseScore engraves it, as a PNG image: what `get_score` cannot show, such as overlapping chord symbols, marker placement, breaks and spacing. `page` gives a whole page; `measures` crops those bars from their page at higher detail, with everything attached to them, as they stand on their systems (the other bars of those systems are left blank). Bars inside a multi-measure rest are refused. Render again after a change to check it. |
@@ -93,6 +109,27 @@ Coloring notes (`color_range`) changes the notation itself, and includes each ch
 
 To compress a score: call `find_repeated_measures`, then run each passage's `apply` steps, starting from the last passage. Re-run the analysis after deleting measures, because measure numbers change.
 
+## Expression Markings
+- `add_slur(start_measure, end_measure, start_beat, end_beat, staff, voice)` - Slur from the note at `start_measure`/`start_beat` to the note at `end_measure`/`end_beat` (default: last note of the bar), in one staff and voice
+- `add_hairpin(start_measure, end_measure, type, start_beat, end_beat, staff)` - Crescendo or diminuendo hairpin, to the end of the last note
+- `add_fermata(measure, beat, kind, first_staff, last_staff, voice)` - Fermata (`normal`, `short`, `long`, `very_long`) on the note or rest there, on all staves by default; replaces one already there
+- `add_dynamic(measure, dynamic, beat, first_staff, last_staff, voice)` - Dynamic (`ppp` … `fff`, `fp`, `sf`, `sfz`), with its playback volume; replaces one already there
+- `remove_marks(start_measure, end_measure, kinds, first_staff, last_staff, start_beat, end_beat, voice)` - Remove slurs, hairpins, fermatas and/or dynamics starting in the range
+- Articulations on any staff and voice (staccato, tenuto, accent, marcato, staccatissimo, portato…): `add_articulation(..., symbol, voices)` and `remove_articulations`
+
+## Copying, Transposing, Checking, Spacing, Export
+- `transpose(semitones, start_measure, end_measure, first_staff, last_staff, start_beat, end_beat)` - Transpose notes by semitones
+- `copy_passage(start_measure, to_staff, end_measure, from_staff, from_voice, to_voice, to_measure, to_beat, semitones)` - Copy one staff/voice's notes and rests to another staff or voice (overwrites the target)
+- `check_measures(start_measure, end_measure, first_staff, last_staff)` - List incomplete or too-long bars per staff and voice, and irregular bars
+- `set_spacing(staff_distance, grand_staff_distance, min_system_distance, max_system_distance, vertical_justification, max_staff_spread, max_system_spread)` - Vertical spacing of staves and systems
+- `export_score(path, overwrite)` - Export the open score to PDF, MP3, WAV, OGG, FLAC, MIDI, MusicXML, PNG or SVG
+- Repeat signs and jumps (Segno, Coda, To Coda, Fine, D.C., D.S.): `add_marker`; system/page breaks: `add_break`
+
+## Ornaments and Lines
+- `add_chord_mark(measure, mark, beat, staff, voice, grace_pitch)` - Trill, mordent, turn, acciaccatura/appoggiatura, arpeggio, tremolo, breath, caesura, "a tempo"
+- `add_line(start_measure, line, end_measure, start_beat, end_beat, staff)` - Trill line, 8va/8vb/15ma/15mb, pedal, rit./accel.
+- Not possible from a plugin in MuseScore 4.7: glissandos and staff brackets/braces (add them by hand)
+
 ## Drum charts and measure-repeat signs
 
 | MCP tool | Parameters | What it does |
@@ -101,6 +138,7 @@ To compress a score: call `find_repeated_measures`, then run each passage's `app
 | `song_structure` | `staff: int \| None` (first drum staff), `tolerance: float = 0.8` | Sections from the rehearsal marks with `bars_played` (repeats counted, bars excluded from the bar count left out), `count` (in fours, e.g. "2x4+2": the count written in the label when it still adds up (`count_source: "label"`, `computed_count` if different; `label_count_outdated` when it doesn't), else computed: a lead-in of 2+ bars before the first groove bar counted on its own ("2+4+2"), runs in another time signature too ("4+2+2")), `lead_in_bars`, `bars_on_page`, `grooves` (Groove A, B…: bars played at least twice in a row; hi-hat openings, crashes and ghost notes don't make a new groove), `fills` (bar, drums) and `rest_bars`; a `grooves` legend, `total_bars_played`, and `suggested_rows` for `set_song_structure`. |
 | `find_groove_sections` | `staves: list[int] \| None = None`, `start_measure: int = 1`, `end_measure: int \| None = None`, `tolerance: float = 0.85` | Per staff (drum staves by default): a `road_map`, `sections` (groove bar, `exact` copies, `near` copies with `extra`/`missing` hits, `fills`, `proposed_repeat_signs`, and `runs`: the collapse plan for the whole staff that leaves the fewest bars, with 2- and 4-bar phrases starting on the phrase grid (section starts, bars after a fill, crash bars). A run is a 1-, 2- or 4-bar phrase repeated back to back whose copies differ only in the cymbal on beat 1 (crash or closed hi-hat) and ghost notes; it has `start`, `end`, `phrase_bars`, `play_count`, `keep`, `crash_on_1` (`first_only` / `every_n` (`every`, `from_bar`) / `every_bar` / `irregular` with `description` / `none`, plus a suggested `mark` `*`/`**` and `legend`) and `dropped` (hits collapsing removes)), and `apply_exact_copies` ready for `apply_measure_repeats`. Bars that already hold repeat signs count as copies. |
 | `apply_measure_repeats` | `staff: int`, `groups: list[{start, end?, bars: 1\|2\|4}]`, `score_path: str \| None = None` | Writes measure-repeat signs into the score file and reloads the score. Returns `applied`, `unchanged`, `skipped` (with reasons, e.g. a tie crossing the barline), `dropped` content, `backup`, `reopened`. |
+| `set_score_title` | `title`, `subtitle`, `composer`, `lyricist` | Changes these texts in the open score without a reload; `undo` does not restore the score properties. |
 | `set_score_header` | `title`, `subtitle`, `composer`, `lyricist`, `part_name` (each `str \| None`; `None` keeps, `""` removes), `score_path: str \| None` | Edits the title frame texts in the file and reloads the score. `part_name` is the part score's top-left name (a long one overlaps the title). |
 | `set_end_notes` | `lines: list[str]`, `heading: str = "Changes from the original"`, `append: bool = False`, `score_path: str \| None` | Text frame after the last bar with a bold heading and one line per item (e.g. how a chart differs from the original). Replaces earlier end notes (a structure page stays after them; `previous` in the report lists their lines); `append=True` keeps their lines and adds the new ones; no heading and no lines removes them. File edit + reload. |
 | `set_song_structure` | `rows: list[dict]` (`section`, `bars`, `count`, `groove`, `fill`), `heading: str = "Song structure"`, `song`/`artist: str \| None` (default: title of the title frame, and its composer or else its subtitle), `score_path` | Song structure table on a new page at the end (after the end notes): heading, song and artist, then the table in a monospaced font with wrapped columns, half a line between rows, and a total. The Bars column shows `count` (or `bars` in fours); the total adds up `bars` (or the count labels). Replaces an earlier one; no rows removes it. File edit + reload. |

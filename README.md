@@ -94,9 +94,9 @@ commands, the limits, and the troubleshooting.
 
 ### MuseScore MCP Server (Personal Mac)
 
-1. In **Plugins → Plugin Manager**, enable **MuseScore API Server** one time.
-2. Before an agent uses the MuseScore tools, open a score and select **Plugins →
-   MuseScore API Server**.
+1. In **Home → Plugins**, enable **MuseScore MCP (multi-score)** one time.
+2. Before an agent uses the MuseScore tools, open a score, select **Plugins →
+   MuseScore MCP (multi-score)**, and click **Start bridge**.
 
 ### Pi (Both Macs)
 
@@ -179,7 +179,7 @@ Run `nix flake update`, or `nix flake update <input>` for one input. Review the
   activation installs and upgrades.
 - After an update of `mcp-musescore`, restart MuseScore and the agent.
 - The `mcp-musescore` and `musescore-drum-chart` skills are adapted copies of
-  the upstream skills at rev `5e14d36`. A flake update does not change them.
+  the upstream skills at rev `09253df`. A flake update does not change them.
   Adapt them again manually.
 
 ## Roll Back
