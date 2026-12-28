@@ -14,7 +14,6 @@
     casks = [
       "1password"
       "brave-browser"
-      "claude"
       "discord"
       "docker-desktop"
       "elgato-control-center"
