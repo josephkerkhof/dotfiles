@@ -5,8 +5,8 @@
 }: let
   islandsDark = builtins.head (lib.importJSON ../../rex/themes.json);
   rexDmg = pkgs.fetchurl {
-    url = "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.0-2275.dmg";
-    hash = "sha256-w0t06YzNvrMYlFU08jy0kzDZpFo+xNfl1x9dsSR5q2I=";
+    url = "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.2-2522.dmg";
+    hash = "sha256-zwgoOQORv2MeWzYkrB+Oejk2p0EWSqjVutqROpzsNtQ=";
   };
 in {
   xdg.configFile."rex/init.lua".source = ../../rex/init.lua;
