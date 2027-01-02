@@ -39,6 +39,8 @@
       "vlc"
     ];
 
+    masApps.Flow = 1423210932;
+
     onActivation = {
       autoUpdate = false;
       upgrade = true;
